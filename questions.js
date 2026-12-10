@@ -121,8 +121,8 @@ window.GAME = {
       name: "Vad heter den jäveln?",
       questions: [
         { read: "Vad heter den jäveln?", q: "", a: "Andreas Almgren", media: { type: "image", src: "media/javeln-100.webp" } },
-        { read: "Vad heter den jäveln?", q: "", a: "Svar – skriv här" },
-        { read: "Vad heter den jäveln?", q: "", a: "Svar – skriv här" },
+        { read: "Vad heter den jäveln?", q: "", a: "Hampus Nessvold" }, // bild saknas: media/javeln-200.webp
+        { read: "Vad heter den jäveln?", q: "", a: "Urban Nyman", media: { type: "image", src: "media/javeln-300.webp" } },
         { read: "Vad heter den jäveln?", q: "", a: "Svar – skriv här" },
         { read: "Vad heter den jäveln?", q: "", a: "Svar – skriv här" },
       ],

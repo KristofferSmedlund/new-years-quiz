@@ -111,6 +111,9 @@ button.big { font-size: 4vh; padding: 1.5vh 5vh; border-color: var(--gold); }
   max-height: 100%; max-width: 100%; border-radius: 1vh; box-shadow: 0 0 40px #0009;
   border: 2px solid var(--gold-dim);
 }
+/* Scale small pictures up to fill the space (e.g. low-res screenshots) */
+#q-media { position: relative; }
+#q-media img { height: 100%; width: auto; object-fit: contain; }
 #q-media-nav { font-size: 2.2vh; color: var(--muted); }
 #q-media-nav:empty { display: none; }
 
