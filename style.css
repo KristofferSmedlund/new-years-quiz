@@ -104,6 +104,7 @@ button.big { font-size: 4vh; padding: 1.5vh 5vh; border-color: var(--gold); }
   max-width: 85vw; text-wrap: balance;
 }
 #question.has-media #q-text { font-size: 4.5vh; }
+#q-text:empty { display: none; }
 #q-media { flex: 1; min-height: 35vh; display: flex; align-items: center; justify-content: center; width: 100%; }
 #q-media:empty { display: none; }
 #q-media img, #q-media video {

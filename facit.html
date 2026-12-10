@@ -33,7 +33,7 @@
   // Read-aloud text first; the shorter on-screen text underneath when they differ
   const qCell = (q) =>
     esc(q.read || q.q) +
-    (q.read && q.read !== q.q ? `<div class="screen">Skärm: ${esc(q.q)}</div>` : "") +
+    (q.read && q.read !== q.q ? `<div class="screen">Skärm: ${q.q ? esc(q.q) : "(bara bild)"}</div>` : "") +
     mediaNote(q.media, "Media");
   document.getElementById("out").innerHTML = G.categories.map((c) => `
     <h2>${esc(c.name)}</h2>

@@ -7,6 +7,9 @@
 //  En fråga:
 //    { q: "Frågetext", a: "Svar" }
 //
+//  Bara bild (ingen text på skärmen): sätt q till ""
+//    { q: "", a: "Svar", media: { type: "image", src: "media/bild.webp" } }
+//
 //  Lång text att läsa upp, kort text på skärmen (`read` syns bara i facit.html):
 //    { read: "Hela frågan som du läser upp …", q: "Kort version på skärmen", a: "Svar" }
 //
@@ -115,13 +118,13 @@ window.GAME = {
       ],
     },
     {
-      name: "Musik",
+      name: "Vad heter den jäveln?",
       questions: [
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
+        { read: "Vad heter den jäveln?", q: "", a: "Andreas Almgren", media: { type: "image", src: "media/javeln-100.webp" } },
+        { read: "Vad heter den jäveln?", q: "", a: "Svar – skriv här" },
+        { read: "Vad heter den jäveln?", q: "", a: "Svar – skriv här" },
+        { read: "Vad heter den jäveln?", q: "", a: "Svar – skriv här" },
+        { read: "Vad heter den jäveln?", q: "", a: "Svar – skriv här" },
       ],
     },
   ],
