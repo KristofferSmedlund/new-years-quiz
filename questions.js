@@ -7,6 +7,9 @@
 //  En fråga:
 //    { q: "Frågetext", a: "Svar" }
 //
+//  Lång text att läsa upp, kort text på skärmen (`read` syns bara i facit.html):
+//    { read: "Hela frågan som du läser upp …", q: "Kort version på skärmen", a: "Svar" }
+//
 //  Med bild eller video (visas under frågan):
 //    { q: "...", a: "...", media: { type: "image", src: "media/bild.jpg" } }
 //    { q: "...", a: "...", media: { type: "video", src: "media/klipp.mp4" } }
@@ -54,11 +57,31 @@ window.GAME = {
     {
       name: "Underhållning",
       questions: [
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
+        {
+          read: "Vem vann Melodifestivalen 2026?",
+          q: "Vem vann Melodifestivalen 2026?",
+          a: "Felicia",
+        },
+        {
+          read: "En viral trend 2026 är koreografin till en Zara Larsson-låt. Under konserterna bjuds personer upp på scen och gör den ikoniska dansen tillsammans med Zara. Till vilken låt dansar de?",
+          q: "Vilken Zara Larsson-låt har den virala dansen som publiken gör med henne på scen?",
+          a: "Lush Life",
+        },
+        {
+          read: "Flera kändisbröllop har ägt rum under 2026, vissa med en intim ceremoni och vissa med vigseln på en stor arena. Gemensamt för de flesta är en viss mängd hemlighetsmakeri. Vem sa, angående en viss hemlighet kring bröllopet: ”I've never heard anyone angrily demand of Travis, 'Show us your tux from the wedding!'”",
+          q: "Vem sa om sitt bröllop: ”I've never heard anyone angrily demand of Travis, 'Show us your tux from the wedding!'”",
+          a: "Taylor Swift",
+        },
+        {
+          read: "FIFA hade för första gången en halvtidsshow i finalen av fotbolls-VM. Vilken sångerska stod bak i jeepen och sjöng?",
+          q: "Vilken sångerska stod bak i jeepen på VM-finalens första halvtidsshow?",
+          a: "Shakira",
+        },
+        {
+          read: "Den 19 november 2026 kom äntligen dagen vi väntat på i 13 år: GTA VI släpptes. I spelet tar man rollen som ett brokigt par med tveksam moral men hjärtat på rätt ställe. Vad heter paret?",
+          q: "Vad heter det brokiga paret man spelar som i GTA VI?",
+          a: "Jason & Lucia",
+        },
       ],
     },
     {

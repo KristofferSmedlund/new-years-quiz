@@ -59,12 +59,15 @@ Spärrfrågorna skrivs i `challenges` i `questions.js` och används i tur och or
 ## Frågeformat (`questions.js`)
 ```js
 { q: "Frågetext", a: "Svar" }
+{ read: "Lång text som du läser upp …", q: "Kort text på skärmen", a: "Svar" }
 { q: "...", a: "...", media: { type: "image", src: "media/bild.jpg" } }
 { q: "Äkta eller AI?", a: "Klipp 2", media: [
     { type: "video", src: "media/klipp1.mp4" },
     { type: "video", src: "media/klipp2.mp4" } ] }
 { q: "...", a: "...", answerMedia: { type: "image", src: "media/facit.jpg" } }
 ```
+`read` visas bara i `facit.html` (med skärmtexten under), aldrig på TV:n.
+
 Fel svar efter att ha **ropat** kostar halva frågans värde (−50 till −250). Laget som valde
 frågan får aldrig avdrag – de måste ju svara. `shoutPenalty` i `questions.js` ändrar andelen (0 = av).
 Exempelbilderna i `media/` kan tas bort när du lagt in dina egna.

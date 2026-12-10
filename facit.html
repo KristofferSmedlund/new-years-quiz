@@ -13,6 +13,7 @@
   td.q { width: 55%; }
   td.a { font-weight: 700; }
   .m { color: #777; font-size: 0.85em; font-weight: 400; }
+  .screen { color: #777; font-size: 0.85em; margin-top: 0.2rem; }
   @media print { body { margin: 0.5cm; font-size: 11pt; } }
 </style>
 <script src="questions.js"></script>
@@ -29,12 +30,17 @@
     const l = list(m);
     return l.length ? `<div class="m">${label}: ${l.map((x) => esc(x.src)).join(", ")}</div>` : "";
   };
+  // Read-aloud text first; the shorter on-screen text underneath when they differ
+  const qCell = (q) =>
+    esc(q.read || q.q) +
+    (q.read && q.read !== q.q ? `<div class="screen">Skärm: ${esc(q.q)}</div>` : "") +
+    mediaNote(q.media, "Media");
   document.getElementById("out").innerHTML = G.categories.map((c) => `
     <h2>${esc(c.name)}</h2>
     <table>${c.questions.map((q, i) => `
       <tr>
         <td class="v">${G.values[i]}</td>
-        <td class="q">${esc(q.q)}${mediaNote(q.media, "Media")}</td>
+        <td class="q">${qCell(q)}</td>
         <td class="a">${esc(q.a)}${mediaNote(q.answerMedia, "Svarsmedia")}</td>
       </tr>`).join("")}
     </table>`).join("") + ((G.challenges || []).length ? `
@@ -42,7 +48,7 @@
     <table>${G.challenges.map((q, i) => `
       <tr>
         <td class="v">${i + 1}</td>
-        <td class="q">${esc(q.q)}${mediaNote(q.media, "Media")}</td>
+        <td class="q">${qCell(q)}</td>
         <td class="a">${esc(q.a)}${mediaNote(q.answerMedia, "Svarsmedia")}</td>
       </tr>`).join("")}
     </table>` : "");
