@@ -252,3 +252,4 @@ button.big { font-size: 4vh; padding: 1.5vh 5vh; border-color: var(--gold); }
 .flames { font-size: 0.8em; letter-spacing: -0.1em; }
 .challenge-warn { color: #ff8a8a; }
 .challenge-warn b { color: var(--gold-hi); }
+#q-status .risk { color: var(--bad); white-space: nowrap; }

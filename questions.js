@@ -24,7 +24,8 @@ window.GAME = {
   timerSeconds: 45, // tid för laget som valde frågan
   openSeconds: 20,  // tid för övriga lag när laget som valde svarat fel
   values: [100, 200, 300, 400, 500],
-  wrongPenalty: 0, // poäng som dras vid fel svar (0 = inget avdrag)
+  shoutPenalty: 0.5, // fel svar efter att ha ropat kostar så här stor del av frågans värde (0 = inget avdrag)
+                     // laget som valde frågan får aldrig avdrag
 
   // Spärrfråga: efter så här många rätt i rad måste laget klara en svår fråga för att
   // få fortsätta välja. Klarar de den behåller de kontrollen (inga poäng). Svarar de fel går

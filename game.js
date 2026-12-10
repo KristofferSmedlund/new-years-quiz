@@ -7,7 +7,9 @@
   const COLS = G.categories.length;
   const ROWS = VALUES.length;
   const TIMER_SECONDS = G.timerSeconds || 45;
-  const PENALTY = G.wrongPenalty || 0;
+  // Wrong answer after shouting costs this share of the question's value (the picking team never pays)
+  const SHOUT_PENALTY = G.shoutPenalty ?? 0.5;
+  const shoutPenalty = (r) => Math.round(VALUES[r] * SHOUT_PENALTY);
   const OPEN_SECONDS = G.openSeconds || 20; // time for the other teams after the picking team misses
   const CHALLENGES = G.challenges || [];
   const CHALLENGE_AFTER = G.challengeAfter ?? 3; // correct answers in a row before a spärrfråga (0 = off)
@@ -196,7 +198,7 @@
     state.q = null;
     clearMedia();
     // Points won/lost on this question, shown on the standings screen
-    state.lastDelta = state.teams.map((_, i) => (i === q.result ? VALUES[q.r] : 0) - (q.out.includes(i) ? PENALTY : 0));
+    state.lastDelta = state.teams.map((_, i) => (i === q.result ? VALUES[q.r] : 0) - (q.out.includes(i) && i !== q.picker ? shoutPenalty(q.r) : 0));
     if (q.result === null) state.streak = null;
     const allUsed = Object.keys(state.used).length >= COLS * ROWS;
     if (!allUsed && state.streak && CHALLENGE_AFTER > 0 && state.streak.count >= CHALLENGE_AFTER) {
@@ -309,7 +311,11 @@
       sfx.correct();
       flashTeam(i, "good");
     } else {
-      state.teams[i].score -= PENALTY;
+      if (q.open) {
+        // Only teams that shouted pay – the picking team had to answer
+        const pen = shoutPenalty(q.r);
+        if (pen) { state.teams[i].score -= pen; toast(`${teamName(i)} −${pen}`); }
+      }
       q.out.push(i);
       if (state.streak?.team === i) state.streak = null;
       sfx.wrong();
@@ -438,7 +444,10 @@
     else if (!q.open && timer.remaining <= 0) status = `<span class="wrong">Tiden är ute för ${esc(teamName(q.picker))}!</span>`;
     else if (q.answering !== null) status = `<span class="answering">${esc(teamName(q.answering))} svarar…</span>`;
     else if (timer.remaining <= 0) status = `<span class="wrong">Tiden är ute!</span>`;
-    else status = `<span class="open">Fel! Fritt fram – ropa ert lagnamn!</span>`;
+    else {
+      const pen = shoutPenalty(q.r);
+      status = `<span class="open">Fel! Fritt fram – ropa ert lagnamn!${pen ? ` <span class="risk">(fel svar = −${pen})</span>` : ""}</span>`;
+    }
     $("q-status").innerHTML = status;
 
     // Answer

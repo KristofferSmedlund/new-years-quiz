@@ -16,6 +16,7 @@ Tryck **F** för helskärm på TV:n.
    **N** = fel (eller tiden ute): laget är ute ur frågan och förlorar sin svit.
 4. Efter fel är det fritt fram: timern startar om (20 s) och lagen ropar sitt lagnamn.
    Tryck lagets siffra (**1–5**), timern pausas, och döm med **J**/**N**.
+   Ett lag som ropar och svarar fel får **minus halva frågans värde**.
    Laget som svarar rätt tar över och väljer nästa ruta.
 5. Ingen som kan svaret? **Enter** visar svaret, och laget som valt **minst antal frågor** väljer
    (lika → lägst poäng).
@@ -64,5 +65,6 @@ Spärrfrågorna skrivs i `challenges` i `questions.js` och används i tur och or
     { type: "video", src: "media/klipp2.mp4" } ] }
 { q: "...", a: "...", answerMedia: { type: "image", src: "media/facit.jpg" } }
 ```
-`wrongPenalty` i `questions.js` sätter avdrag för fel svar (0 = inget avdrag).
+Fel svar efter att ha **ropat** kostar halva frågans värde (−50 till −250). Laget som valde
+frågan får aldrig avdrag – de måste ju svara. `shoutPenalty` i `questions.js` ändrar andelen (0 = av).
 Exempelbilderna i `media/` kan tas bort när du lagt in dina egna.
