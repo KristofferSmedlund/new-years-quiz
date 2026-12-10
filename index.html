@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyårs-Jeopardy</title>
+<link rel="stylesheet" href="style.css">
+<script src="questions.js"></script>
+</head>
+<body>
+  <div id="stars"></div>
+
+  <!-- Setup -->
+  <section id="setup" class="screen">
+    <h1 class="game-title"></h1>
+    <p class="sub">Skriv in lagen (2–5 st). Enter lägger till.</p>
+    <div class="setup-row">
+      <input id="team-input" maxlength="20" placeholder="Lagnamn" autocomplete="off">
+      <button id="add-team">Lägg till</button>
+    </div>
+    <ol id="team-list"></ol>
+    <button id="start" class="big">Starta spelet</button>
+    <p class="hint">H = hjälp med tangenter</p>
+  </section>
+
+  <!-- Board -->
+  <section id="board" class="screen">
+    <div id="grid"></div>
+  </section>
+
+  <!-- Question -->
+  <section id="question" class="screen">
+    <div class="q-head">
+      <span id="q-category"></span>
+      <span id="q-value"></span>
+    </div>
+    <div id="q-text"></div>
+    <div id="q-media"></div>
+    <div id="q-media-nav"></div>
+    <div id="q-status"></div>
+    <div id="q-answer"></div>
+    <div id="timer">
+      <div id="timer-bar"><div id="timer-fill"></div></div>
+      <div id="timer-num"></div>
+    </div>
+  </section>
+
+  <!-- Standings, shown after each question -->
+  <section id="standings" class="screen">
+    <h2 class="standings-title">Ställning</h2>
+    <ol id="standings-list"></ol>
+    <div id="standings-next"></div>
+    <div class="hint" id="standings-hint">Enter = till brädet</div>
+  </section>
+
+  <!-- Winner -->
+  <section id="winner" class="screen">
+    <canvas id="fireworks"></canvas>
+    <div class="winner-content">
+      <div class="winner-label">Vinnare</div>
+      <div id="winner-name"></div>
+      <div id="winner-score"></div>
+      <ol id="ranking"></ol>
+      <div class="hint">Gott nytt år! ✨ &nbsp; (Esc = tillbaka till brädet)</div>
+    </div>
+  </section>
+
+  <!-- Scores, always visible during the game -->
+  <footer id="scorebar"></footer>
+
+  <!-- Overlays -->
+  <!-- Hovering this icon shows the key list (must come before #help in the DOM) -->
+  <div id="help-icon" title="Tangenter">⚙</div>
+  <div id="adjust" class="overlay hidden">
+    <h2>Justera poäng</h2>
+    <p>Siffra = välj lag &nbsp;·&nbsp; ↑ / ↓ = ±100 &nbsp;·&nbsp; Esc = klar</p>
+  </div>
+
+  <div id="help" class="overlay hidden">
+    <h2>Tangenter</h2>
+    <div class="help-cols">
+      <div>
+        <h3>Brädet</h3>
+        <dl>
+          <dt>Pilar + Enter / klick</dt><dd>Välj ruta</dd>
+          <dt>Tab</dt><dd>Byt lag som väljer</dd>
+          <dt>S</dt><dd>Visa ställningen</dd>
+          <dt>W</dt><dd>Vinnarskärm</dd>
+        </dl>
+        <h3>Fråga</h3>
+        <dl>
+          <dt>Mellanslag</dt><dd>Starta / pausa timern</dd>
+          <dt>J</dt><dd>Rätt – poäng, laget väljer nästa</dd>
+          <dt>N</dt><dd>Fel – laget är ute, fritt fram för övriga</dd>
+          <dt>1–5</dt><dd>Laget som ropade svarar (efter fel)</dd>
+          <dt>Backspace</dt><dd>Ångra vem som svarar</dd>
+          <dt>Enter</dt><dd>Visa svar / visa ställningen</dd>
+          <dt>Esc</dt><dd>Avbryt (rutan sparas till senare)</dd>
+          <dt>+</dt><dd>+15 sekunder</dd>
+          <dt>← / →</dt><dd>Bläddra bilder/klipp</dd>
+          <dt>V</dt><dd>Spela / pausa video</dd>
+        </dl>
+        <h3>Spärrfråga (efter 3 rätt i rad)</h3>
+        <dl>
+          <dt>J / N</dt><dd>Klarad = behåll kontrollen · Fel = nästa lag väljer</dd>
+          <dt>Esc</dt><dd>Hoppa över spärrfrågan</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Alltid</h3>
+        <dl>
+          <dt>U</dt><dd>Ångra</dd>
+          <dt>P</dt><dd>Justera poäng</dd>
+          <dt>M</dt><dd>Ljud av/på</dd>
+          <dt>F</dt><dd>Helskärm</dd>
+          <dt>H</dt><dd>Den här hjälpen</dd>
+          <dt>Shift+R (två gånger)</dt><dd>Nytt spel</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

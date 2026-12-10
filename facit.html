@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Facit – Nyårs-Jeopardy</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; color: #111; }
+  h1 { margin-top: 0; }
+  h2 { margin: 1.6rem 0 0.4rem; border-bottom: 2px solid #b8860b; page-break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; page-break-inside: avoid; }
+  td { padding: 0.35rem 0.5rem; vertical-align: top; border-bottom: 1px solid #ddd; }
+  td.v { width: 3.5rem; font-weight: 700; color: #b8860b; }
+  td.q { width: 55%; }
+  td.a { font-weight: 700; }
+  .m { color: #777; font-size: 0.85em; font-weight: 400; }
+  @media print { body { margin: 0.5cm; font-size: 11pt; } }
+</style>
+<script src="questions.js"></script>
+</head>
+<body>
+<h1 id="title"></h1>
+<div id="out"></div>
+<script>
+  const G = window.GAME;
+  document.getElementById("title").textContent = "Facit – " + G.title;
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const list = (m) => (!m ? [] : Array.isArray(m) ? m : [m]);
+  const mediaNote = (m, label) => {
+    const l = list(m);
+    return l.length ? `<div class="m">${label}: ${l.map((x) => esc(x.src)).join(", ")}</div>` : "";
+  };
+  document.getElementById("out").innerHTML = G.categories.map((c) => `
+    <h2>${esc(c.name)}</h2>
+    <table>${c.questions.map((q, i) => `
+      <tr>
+        <td class="v">${G.values[i]}</td>
+        <td class="q">${esc(q.q)}${mediaNote(q.media, "Media")}</td>
+        <td class="a">${esc(q.a)}${mediaNote(q.answerMedia, "Svarsmedia")}</td>
+      </tr>`).join("")}
+    </table>`).join("") + ((G.challenges || []).length ? `
+    <h2>🔒 Spärrfrågor (i tur och ordning)</h2>
+    <table>${G.challenges.map((q, i) => `
+      <tr>
+        <td class="v">${i + 1}</td>
+        <td class="q">${esc(q.q)}${mediaNote(q.media, "Media")}</td>
+        <td class="a">${esc(q.a)}${mediaNote(q.answerMedia, "Svarsmedia")}</td>
+      </tr>`).join("")}
+    </table>` : "");
+</script>
+</body>
+</html>

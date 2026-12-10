@@ -1,0 +1,68 @@
+# Nyårs-Jeopardy – "Året som gått"
+
+Öppna `index.html` i Chrome (dubbelklicka). Ingen server eller internet behövs.
+Tryck **F** för helskärm på TV:n.
+
+## Inför festen
+1. Skriv frågorna i `questions.js` (6 kategorier × 5 frågor). Bilder/video läggs i `media/`.
+2. Öppna `facit.html` och skriv ut den, eller ha den på mobilen – där står alla svar.
+3. Spelet sparas automatiskt i webbläsaren. Om sidan laddas om fortsätter det där ni var.
+   **Shift+R två gånger** = börja om från noll.
+
+## Så går en runda
+1. Laget som har kontrollen (**"Väljer"**) väljer en ruta – och svarar själva först.
+2. Läs upp frågan och tryck **Mellanslag** för att starta timern (45 s).
+3. **J** = rätt: laget får poängen och väljer nästa ruta (laget fortsätter sin svit).
+   **N** = fel (eller tiden ute): laget är ute ur frågan och förlorar sin svit.
+4. Efter fel är det fritt fram: timern startar om (20 s) och lagen ropar sitt lagnamn.
+   Tryck lagets siffra (**1–5**), timern pausas, och döm med **J**/**N**.
+   Laget som svarar rätt tar över och väljer nästa ruta.
+5. Ingen som kan svaret? **Enter** visar svaret, och laget som valt **minst antal frågor** väljer
+   (lika → lägst poäng).
+6. **Enter** igen visar ställningen (poäng, vad som hände på frågan och vem som väljer nästa).
+   **Enter** en gång till går tillbaka till brädet. När alla rutor är spelade kommer vinnarskärmen direkt.
+
+### Spärrfråga (stoppar långa sviter)
+Ett lag som får **3 rätt i rad** får 🔥🔥🔥 och måste klara en **spärrfråga** innan de får välja igen.
+Ställningen säger till, och **Enter** öppnar spärrfrågan (30 s, bara det laget svarar, inga poäng).
+- **J** = klarad: laget behåller kontrollen och sviten börjar om från noll.
+- **N** / tiden ute: sviten bryts och kontrollen går till laget som valt **minst antal frågor**
+  (lika → lägst poäng). Så får alla lag välja, utan att ett svagt lag får välja gång på gång.
+- **Esc** hoppar över spärrfrågan.
+
+Spärrfrågorna skrivs i `challenges` i `questions.js` och används i tur och ordning.
+`challengeAfter` (0 = av) och `challengeSeconds` styr regeln.
+
+## Tangenter
+| Var | Tangent | Gör |
+|---|---|---|
+| Brädet | Pilar + Enter / klick | Välj ruta |
+| | Tab / Shift+Tab | Byt lag som väljer |
+| | S | Visa ställningen (Enter tillbaka) |
+| | W | Vinnarskärm (Esc tillbaka) |
+| Fråga | Mellanslag | Starta/pausa timern |
+| | 1–5 | Efter fel: laget som ropade svarar (annan siffra = byt lag) |
+| | Backspace | Ångra vem som svarar |
+| | J / N | Rätt / fel |
+| | Enter | Visa svar → ställning → brädet |
+| | Esc | Avbryt frågan, rutan går att välja igen |
+| | + | +15 sekunder |
+| | ← / → | Bläddra bilder/klipp |
+| | V | Spela/pausa video |
+| Alltid | U | Ångra senaste poäng (flera steg) |
+| | P | Justera poäng: siffra = lag, ↑/↓ = ±100, Esc = klar |
+| | M | Ljud av/på |
+| | F | Helskärm |
+| | H | Hjälp |
+
+## Frågeformat (`questions.js`)
+```js
+{ q: "Frågetext", a: "Svar" }
+{ q: "...", a: "...", media: { type: "image", src: "media/bild.jpg" } }
+{ q: "Äkta eller AI?", a: "Klipp 2", media: [
+    { type: "video", src: "media/klipp1.mp4" },
+    { type: "video", src: "media/klipp2.mp4" } ] }
+{ q: "...", a: "...", answerMedia: { type: "image", src: "media/facit.jpg" } }
+```
+`wrongPenalty` i `questions.js` sätter avdrag för fel svar (0 = inget avdrag).
+Exempelbilderna i `media/` kan tas bort när du lagt in dina egna.
