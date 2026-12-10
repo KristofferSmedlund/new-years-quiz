@@ -88,23 +88,64 @@ window.GAME = {
       ],
     },
     {
-      name: "Sport",
+      name: "Finish the lyrics",
+      // Hela kategorin: Spotifys mest spelade låtar i Sverige 2026. \n = ny rad på skärmen.
       questions: [
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
+        {
+          read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",
+          q: "Mitt hjärta dunk du dunkar\nDu gör mig galen\nHej hej – …",
+          a: "Jag vill ha dig",
+        },
+        {
+          read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",
+          q: "Till alla flickor vi har försakat\nTill alla er som trott\nPå allting som vi gjort\n…",
+          a: "Vill ni följa med oss västerut?",
+        },
+        {
+          read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",
+          q: "I've been moving stateside\nKissing my …",
+          a: "Swedish boy over FaceTime",
+        },
+        {
+          read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",
+          q: "And when I'm back in Chicago, I feel it\nAnother version of me, I was in it\n…",
+          a: "I wave goodbye to the end of beginning",
+        },
+        {
+          read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",
+          q: "Oh-oh-oh, I'm done hidin', now I'm shinin' like I'm born to be\nOh, our time, no fears, no lies\n…",
+          a: "That's who we're born to be",
+        },
       ],
     },
     {
-      name: "Världen",
+      name: "På bio",
       questions: [
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
+        {
+          read: "En av årets största biofilmer är Christopher Nolans tolkning av en av världens äldsta berättelser. Vad heter den?",
+          q: "Vad heter Christopher Nolans storfilm baserad på en av världens äldsta berättelser?",
+          a: "The Odyssey",
+        },
+        {
+          read: "Toy Story 5 hade premiär 2026. Den här gången är storyn den något tunna ”vad händer när leksakernas roll utmanas av elektronik”. Vad heter cowboyleksaken i Toy Story?",
+          q: "Vad heter cowboyleksaken i Toy Story?",
+          a: "Woody",
+        },
+        {
+          read: "Remake- och uppföljartrenden fortsätter. I år kom uppföljaren till kultklassikern Djävulen bär Prada. Vem spelar Andy Sachs, som i den första filmen kämpade för att få Miranda Priestlys godkännande?",
+          q: "Vem spelar karaktären Andy Sachs i Djävulen bär Prada?",
+          a: "Anne Hathaway",
+        },
+        {
+          read: "Marvel-fansen fick vänta i flera år, men den 18 december hade Avengers: Doomsday äntligen premiär. Robert Downey Jr. gör comeback, men inte som Iron Man. Vilken skurk spelar han?",
+          q: "Vilken skurk spelar Robert Downey Jr. i Avengers: Doomsday?",
+          a: "Doctor Doom",
+        },
+        {
+          read: "Ryan Gosling vaknar ensam på ett rymdskepp, utan minne av hur han hamnade där, och ska rädda jorden. På vägen får han en oväntad vän: en spindelliknande utomjording av sten som pratar med musikaliska toner. Vad heter han?",
+          q: "Vad heter utomjordingen som Ryan Gosling blir vän med i Project Hail Mary?",
+          a: "Rocky",
+        },
       ],
     },
     {
