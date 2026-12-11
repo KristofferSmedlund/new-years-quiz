@@ -162,13 +162,33 @@ window.GAME = {
       ],
     },
     {
-      name: "Sverige",
+      name: "Vad googlade svenskarna?",
       questions: [
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
+        {
+          read: "På Googles lista över årets ”Varför”-frågor hamnade den här på plats 8: ”Varför har alla … skor i VM?” Vilken färg saknas?",
+          q: "”Varför har alla ___ skor i VM?”",
+          a: "Rosa",
+        },
+        {
+          read: "En av årets vanligaste frågor på Google var ”Vad betyder delulu?”. Ordet är internetslang och en förkortning av ett engelskt ord. Vilket?",
+          q: "”Vad betyder delulu?”",
+          a: "Delusional",
+        },
+        {
+          read: "Frankrikes president bar solglasögon inomhus i Davos, och ”Varför har Macron solglasögon?” blev en av årets ”Varför”-frågor. Varför bar han dem?",
+          q: "”Varför har Macron solglasögon?”",
+          a: "Ett ögonproblem (brustet blodkärl i ögat)",
+        },
+        {
+          read: "En av årets mest oväntade Google-sökningar var ”Vad är klövfru?”. Ordet kommer från en Robinson-deltagare som påstår att hon är Sveriges första och enda klövfru. Vad gör en klövfru?",
+          q: "Vad gör en klövfru?",
+          a: "Ger grisar manikyr (klövvård på grisar)",
+        },
+        {
+          read: "I april sköt NASA upp det andra uppdraget i sitt nya månprogram. Fyra astronauter flög runt månen och hem igen, längre bort från jorden än någon människa har varit. Vad heter rymdprogrammet?",
+          q: "Vad heter NASA:s månprogram som flög runt månen i år?",
+          a: "Artemis (Artemis 2)",
+        },
       ],
     },
     {
