@@ -43,17 +43,30 @@ window.GAME = {
     {
       name: "AI",
       questions: [
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
-        { q: "Fråga – skriv här", a: "Svar – skriv här" },
         {
-          q: "Äkta eller AI? Vilken av bilderna är AI-genererad?",
-          a: "Bild 2 är AI!",
-          media: [
-            { type: "image", src: "media/exempel-1.svg" },
-            { type: "image", src: "media/exempel-2.svg" },
-          ],
+          read: "ChatGPT fyller snart fyra år och används av hundratals miljoner varje vecka. Vilket företag ligger bakom?",
+          q: "Vilket företag ligger bakom ChatGPT?",
+          a: "OpenAI",
+        },
+        {
+          read: "Meta lanserade i september sin personliga AI-agent som kan sköta mejl, kalender och till och med handla åt dig. Vad heter den?",
+          q: "Vad heter Metas nya AI-agent?",
+          a: "Muse",
+        },
+        {
+          read: "Att bygga en app eller hemsida genom att bara beskriva vad man vill ha för en AI, utan att skriva kod själv, har fått ett eget namn. Vad?",
+          q: "Vad kallas det att bygga appar genom att bara beskriva dem för en AI?",
+          a: "Vibe coding",
+        },
+        {
+          read: "I november gjorde ett AI-företag den största börsnoteringen i historien, över 80 miljarder dollar. Vad heter AI-företaget?",
+          q: "Vad heter AI-företaget som börsnoterades i november?",
+          a: "Anthropic",
+        },
+        {
+          read: "Inom AI-världen var 2026 året då förkortningen RSI var på allas läppar. Det handlar om AI som förbättrar sig själv i en loop. Vad står RSI för?",
+          q: "Vad står RSI för inom AI?",
+          a: "Recursive Self-Improvement",
         },
       ],
     },

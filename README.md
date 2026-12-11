@@ -70,4 +70,3 @@ Spärrfrågorna skrivs i `challenges` i `questions.js` och används i tur och or
 
 Fel svar efter att ha **ropat** kostar halva frågans värde (−50 till −250). Laget som valde
 frågan får aldrig avdrag – de måste ju svara. `shoutPenalty` i `questions.js` ändrar andelen (0 = av).
-Exempelbilderna i `media/` kan tas bort när du lagt in dina egna.
