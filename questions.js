@@ -185,8 +185,8 @@ window.GAME = {
           a: "Ger grisar manikyr (klövvård på grisar)",
         },
         {
-          read: "I april sköt NASA upp det andra uppdraget i sitt nya månprogram. Fyra astronauter flög runt månen och hem igen, längre bort från jorden än någon människa har varit. Vad heter rymdprogrammet?",
-          q: "Vad heter NASA:s månprogram som flög runt månen i år?",
+          read: "I april googlade svenskarna flitigt på NASA:s månresa. Fyra astronauter flög runt månen och hem igen, längre bort från jorden än någon människa har varit. Vad heter rymdprogrammet?",
+          q: "Svenskarna googlade månresan i april – vad heter NASA:s månprogram?",
           a: "Artemis (Artemis 2)",
         },
       ],
