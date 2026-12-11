@@ -206,11 +206,12 @@ window.GAME = {
   // Svåra frågor, används i tur och ordning. Samma format som vanliga frågor (bild/video går bra).
   // Tar listan slut går kontrollen bara vidare efter en streak.
   challenges: [
-    { q: "Spärrfråga 1 – skriv här", a: "Svar – skriv här" },
-    { q: "Spärrfråga 2 – skriv här", a: "Svar – skriv här" },
-    { q: "Spärrfråga 3 – skriv här", a: "Svar – skriv här" },
-    { q: "Spärrfråga 4 – skriv här", a: "Svar – skriv här" },
-    { q: "Spärrfråga 5 – skriv här", a: "Svar – skriv här" },
-    { q: "Spärrfråga 6 – skriv här", a: "Svar – skriv här" },
+    { q: "Påskstormen som gav västkusten de hårdaste vindarna sedan 1981 fick sitt namn efter en man som snarkar extremt högt. Vad hette stormen?", a: "Dave" },
+    { q: "Vilket land slog Lag Hasselborg i curlingfinalen i vinter-OS?", a: "Schweiz (6–5)" },
+    { q: "Vad heter TV4:s dramaserie om Trustorhärvan?", a: "Golden Boys" },
+    { q: "Vem tog Sveriges första guld i vinter-OS i Milano Cortina?", a: "Frida Karlsson (skiathlon)" },
+    { q: "Artemis 2 slog avståndsrekordet för människor i rymden. Vilket uppdrag hade haft rekordet sedan 1970?", a: "Apollo 13" },
+    { q: "Hur många medaljer tog Sverige totalt i vinter-OS? (±2)", a: "18 (godkänn 16–20)" },
+    { q: "Vilket datum var den partiella solförmörkelsen i augusti?", a: "12 augusti" },
   ],
 };
