@@ -59,6 +59,7 @@
       history = d.history || [];
       ui.muted = !!d.muted;
       timer.remaining = state.q?.remaining ?? TIMER_SECONDS;
+      timer.lastWhole = Math.ceil(timer.remaining);
     } catch (e) { state = fresh(); }
   }
 
@@ -145,6 +146,17 @@
   // ---------- Game actions ----------
   const currentValue = () => VALUES[state.q.r];
   const teamName = (i) => state.teams[i]?.name ?? "";
+
+  // Handing control to another team by hand ends the current streak, so a team can't reach
+  // a spärrfråga with picks it didn't make in a row.
+  function setControl(i) {
+    state.control = i;
+    if (state.streak && state.streak.team !== i) state.streak = null;
+  }
+  const cycleControl = (back) => {
+    const n = state.teams.length;
+    setControl((state.control + (back ? n - 1 : 1)) % n);
+  };
 
   function startGame() {
     if (state.teams.length < 2) return toast("Minst 2 lag behövs");
@@ -260,9 +272,22 @@
   }
 
   const isChallenge = (q) => q && q.challenge !== undefined;
+  // A spärrfråga whose answer was shown (Enter, or time ran out) but that nobody has judged yet
+  const challengeUnjudged = (q) => isChallenge(q) && q.result === null && !q.out.length;
+  // Once anyone has been judged, points and streaks have changed: the square can't be put back
+  const anyJudged = (q) => q.out.length > 0 || q.result !== null;
   const qItem = (q) =>
     isChallenge(q) ? CHALLENGES[q.challenge] || { q: "(spärrfråga saknas)", a: "" } : G.categories[q.c].questions[q.r] || { q: "(fråga saknas)", a: "" };
   const qKey = (q) => (isChallenge(q) ? "ch" + q.challenge : key(q.c, q.r));
+
+  // Show the answer without judging. A spärrfråga keeps its team so it can still be judged.
+  function reveal() {
+    const q = state.q;
+    q.revealed = true;
+    if (!isChallenge(q)) q.answering = null;
+    stopTimer();
+    render();
+  }
 
   function abortQuestion() {
     stopTimer();
@@ -393,6 +418,7 @@
       v.src = m.src;
       v.preload = "auto";
       v.playsInline = true;
+      v.muted = ui.muted;
       return v;
     }
     const img = document.createElement("img");
@@ -437,7 +463,8 @@
     // Status line
     let status = "";
     if (ch && q.result !== null) status = `<span class="correct">🔓 Spärren klarad – ${esc(teamName(q.result))} behåller kontrollen</span>`;
-    else if (ch && q.revealed) status = `<span class="wrong">Streaken bruten! ${esc(teamName(fairNext(q.picker)))} väljer nästa</span>`;
+    else if (ch && q.out.length) status = `<span class="wrong">Streaken bruten! ${esc(teamName(fairNext(q.picker)))} väljer nästa</span>`;
+    else if (ch && q.revealed) status = `<span class="answering">Klarade ${esc(teamName(q.picker))} spärren? J = ja · N = nej</span>`;
     else if (ch && q.answering !== null && timer.remaining > 0) status = `<span class="answering">${esc(teamName(q.answering))} måste klara spärren för att fortsätta</span>`;
     else if (q.result !== null) status = `<span class="correct">✓ ${esc(teamName(q.result))} +${VALUES[q.r]}</span>`;
     else if (q.revealed) status = `<span class="wrong">Ingen fick rätt</span>`;
@@ -473,7 +500,7 @@
     const t = $("timer");
     const whole = Math.ceil(timer.remaining);
     $("timer-num").textContent = whole;
-    const total = isChallenge(state.q) ? CHALLENGE_SECONDS : TIMER_SECONDS;
+    const total = isChallenge(state.q) ? CHALLENGE_SECONDS : state.q.open ? OPEN_SECONDS : TIMER_SECONDS;
     $("timer-fill").style.width = Math.min(100, (timer.remaining / total) * 100) + "%";
     t.classList.toggle("low", timer.remaining <= 10);
     t.classList.toggle("paused", !timer.running);
@@ -657,7 +684,7 @@
     if (!t) return;
     const i = +t.dataset.i;
     if (state.phase === "question") teamAnswers(i);
-    else if (state.phase === "board") { state.control = i; render(); }
+    else if (state.phase === "board") { setControl(i); render(); }
   });
   document.addEventListener("pointerdown", () => audio(), { once: true });
   $("help-icon").addEventListener("click", () => { ui.help = !ui.help; render(); });
@@ -715,7 +742,12 @@
       return;
     }
     if (k === "h") { ui.help = true; return render(); }
-    if (k === "m") { ui.muted = !ui.muted; save(); return toast(ui.muted ? "Ljud av" : "Ljud på"); }
+    if (k === "m") {
+      ui.muted = !ui.muted;
+      document.querySelectorAll("video").forEach((v) => (v.muted = ui.muted));
+      save();
+      return toast(ui.muted ? "Ljud av" : "Ljud på");
+    }
     if (k === "f") return toggleFullscreen();
     if (state.phase === "setup") {
       if (k === "Enter") startGame(); // focus left the name field (e.g. after clicking ✕)
@@ -733,8 +765,7 @@
       else if (k === "Enter" || k === " ") return void (e.preventDefault(), openQuestion(cur.c, cur.r));
       else if (k === "Tab") {
         e.preventDefault();
-        const n = state.teams.length;
-        state.control = (state.control + (e.shiftKey ? n - 1 : 1)) % n;
+        cycleControl(e.shiftKey);
       } else if (k === "w") state.phase = "winner";
       else if (k === "s") state.phase = "standings";
       else return;
@@ -753,17 +784,22 @@
         if (open) teamAnswers(digit);
       } else if (k === "Backspace") {
         if (open && q.open && q.answering !== null) { q.answering = null; render(); }
-      } else if (k === "j") {
-        if (open) judge(true);
-      } else if (k === "n") {
-        if (open) judge(false);
+      } else if (k === "j" || k === "n") {
+        // A spärrfråga can still be judged after its answer is shown
+        if (open || challengeUnjudged(q)) judge(k === "j");
       } else if (k === "Enter") {
-        if (!q.revealed) { q.revealed = true; q.answering = null; stopTimer(); render(); }
+        if (!q.revealed) reveal();
+        else if (challengeUnjudged(q)) toast("Döm spärrfrågan först: J = klarad, N = fel");
         else if (isChallenge(q)) closeChallenge();
         else closeQuestion();
       } else if (k === "Escape") {
-        if (isChallenge(q)) q.revealed ? closeChallenge() : skipChallenge();
-        else if (q.revealed) closeQuestion(); else abortQuestion();
+        if (isChallenge(q)) {
+          if (!q.revealed) skipChallenge();
+          else if (challengeUnjudged(q)) toast("Döm spärrfrågan först: J = klarad, N = fel");
+          else closeChallenge();
+        } else if (q.revealed) closeQuestion();
+        else if (anyJudged(q)) { reveal(); toast("Någon har redan svarat – rutan kan inte sparas, svaret visas"); }
+        else abortQuestion();
       } else if (k === "+" || k === "=") {
         if (open) { timer.remaining += 15; timer.lastWhole = Math.ceil(timer.remaining); renderQuestion(); save(); }
       } else if (k === "ArrowLeft" || k === "ArrowRight") {
@@ -789,12 +825,12 @@
           state.streak = { team: state.streak.team, count: 0 };
           toast("Spärrfrågan hoppades över");
         }
+        state.lastDelta = null; // S on the board later shows the scores without old +/−
         state.phase = "board";
         render();
       } else if (k === "Tab" && !state.pendingChallenge) {
         e.preventDefault();
-        const n = state.teams.length;
-        state.control = (state.control + (e.shiftKey ? n - 1 : 1)) % n;
+        cycleControl(e.shiftKey);
         render();
       }
       return;

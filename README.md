@@ -29,7 +29,8 @@ Ställningen säger till, och **Enter** öppnar spärrfrågan (30 s, bara det la
 - **J** = klarad: laget behåller kontrollen och sviten börjar om från noll.
 - **N** / tiden ute: sviten bryts och kontrollen går till laget som valt **minst antal frågor**
   (lika → lägst poäng). Så får alla lag välja, utan att ett svagt lag får välja gång på gång.
-- **Esc** hoppar över spärrfrågan.
+- **Enter** visar svaret – döm sedan med **J**/**N**.
+- **Esc** hoppar över spärrfrågan (innan svaret visats).
 
 Spärrfrågorna skrivs i `challenges` i `questions.js` och används i tur och ordning.
 `challengeAfter` (0 = av) och `challengeSeconds` styr regeln.
@@ -38,7 +39,7 @@ Spärrfrågorna skrivs i `challenges` i `questions.js` och används i tur och or
 | Var | Tangent | Gör |
 |---|---|---|
 | Brädet | Pilar + Enter / klick | Välj ruta |
-| | Tab / Shift+Tab | Byt lag som väljer |
+| | Tab / Shift+Tab | Byt lag som väljer (bryter sviten) |
 | | S | Visa ställningen (Enter tillbaka) |
 | | W | Vinnarskärm (Esc tillbaka) |
 | Fråga | Mellanslag | Starta/pausa timern |
@@ -46,7 +47,7 @@ Spärrfrågorna skrivs i `challenges` i `questions.js` och används i tur och or
 | | Backspace | Ångra vem som svarar |
 | | J / N | Rätt / fel |
 | | Enter | Visa svar → ställning → brädet |
-| | Esc | Avbryt frågan, rutan går att välja igen |
+| | Esc | Avbryt frågan, rutan går att välja igen (bara innan någon svarat – sedan visas svaret) |
 | | + | +15 sekunder |
 | | ← / → | Bläddra bilder/klipp |
 | | V | Spela/pausa video |
