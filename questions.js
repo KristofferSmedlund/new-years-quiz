@@ -55,9 +55,9 @@ window.GAME = {
           a: "Muse",
         },
         {
-          read: "Att bygga en app eller hemsida genom att bara beskriva vad man vill ha för en AI, utan att skriva kod själv, har fått ett eget namn. Vad?",
-          q: "Vad kallas det att bygga appar genom att bara beskriva dem för en AI?",
-          a: "Vibe coding",
+          read: "Frukter som dejtar på TikTok, katter som dansar och bilder på Jesus gjord av räkor. AI skapar så pass mycket strunt att det genererade materialet fått ett namn. Vad?",
+          q: "Vad kallas allt strunt som AI skapar?",
+          a: "AI-slop",
         },
         {
           read: "I november gjorde ett AI-företag den största börsnoteringen i historien, över 80 miljarder dollar. Vad heter AI-företaget?",
