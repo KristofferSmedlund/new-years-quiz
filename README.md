@@ -25,12 +25,13 @@ Tryck **F** för helskärm på TV:n.
 
 ### Spärrfråga (stoppar långa sviter)
 Ett lag som får **3 rätt i rad** får 🔥🔥🔥 och måste klara en **spärrfråga** innan de får välja igen.
+Sviten fortsätter efter en klarad spärrfråga, så **varje** rätt svar i rad därefter (4, 5, …) ger en ny spärrfråga.
 Ställningen säger till, och **Enter** öppnar spärrfrågan (30 s, bara det laget svarar, inga poäng).
-- **J** = klarad: laget behåller kontrollen och sviten börjar om från noll.
+- **J** = klarad: laget behåller kontrollen och sviten fortsätter.
 - **N** / tiden ute: sviten bryts och kontrollen går till laget som valt **minst antal frågor**
   (lika → lägst poäng). Så får alla lag välja, utan att ett svagt lag får välja gång på gång.
 - **Enter** visar svaret – döm sedan med **J**/**N**.
-- **Esc** hoppar över spärrfrågan (innan svaret visats).
+- **Esc** hoppar över spärrfrågan (innan svaret visats). Sviten fortsätter även då.
 
 Spärrfrågorna skrivs i `challenges` i `questions.js` och används i tur och ordning.
 `challengeAfter` (0 = av) och `challengeSeconds` styr regeln.

@@ -35,7 +35,8 @@ window.GAME = {
 
   // Spärrfråga: efter så här många rätt i rad måste laget klara en svår fråga för att
   // få fortsätta välja. Klarar de den behåller de kontrollen (inga poäng). Svarar de fel går
-  // kontrollen till laget som valt minst antal frågor. 0 = av.
+  // kontrollen till laget som valt minst antal frågor. Sviten fortsätter efter en klarad
+  // spärrfråga, så varje rätt svar i rad därefter ger en ny spärrfråga. 0 = av.
   challengeAfter: 3,
   challengeSeconds: 30,
 
@@ -198,7 +199,7 @@ window.GAME = {
         { read: "Vad heter den jäveln?", q: "", a: "Hampus Nessvold", media: { type: "image", src: "media/javeln-200.webp" } },
         { read: "Vad heter den jäveln?", q: "", a: "Urban Nyman", media: { type: "image", src: "media/javeln-300.webp" } },
         { read: "Vad heter den jäveln?", q: "", a: "Petri Kajonius", media: { type: "image", src: "media/javeln-400.webp" } },
-        { read: "Vad heter den jäveln?", q: "", a: "Ida Gabrielsson", media: { type: "image", src: "media/javeln-500.webp" } },
+        { read: "Vad heter den jäveln?", q: "", a: "Jimothy", media: { type: "image", src: "media/javeln-500.gif" } },
       ],
     },
   ],
@@ -210,7 +211,7 @@ window.GAME = {
     { q: "Vilket land slog Lag Hasselborg i curlingfinalen i vinter-OS?", a: "Schweiz (6–5)" },
     { q: "Vad heter TV4:s dramaserie om Trustorhärvan?", a: "Golden Boys" },
     { q: "Vem tog Sveriges första guld i vinter-OS i Milano Cortina?", a: "Frida Karlsson (skiathlon)" },
-    { q: "Artemis 2 slog avståndsrekordet för människor i rymden. Vilket uppdrag hade haft rekordet sedan 1970?", a: "Apollo 13" },
+    { q: "Årets rymduppdrag slog avståndsrekordet för människor i rymden. Vilket uppdrag hade haft rekordet sedan 1970?", a: "Apollo 13" },
     { q: "Hur många medaljer tog Sverige totalt i vinter-OS? (±2)", a: "18 (godkänn 16–20)" },
     { q: "Vilket datum var den partiella solförmörkelsen i augusti?", a: "12 augusti" },
   ],

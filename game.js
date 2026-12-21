@@ -217,10 +217,10 @@
       if (challengeReady()) state.pendingChallenge = true;
       else {
         // No spärrfrågor left: the streak simply ends and control passes on
-        const t = state.streak.team;
+        const { team: t, count } = state.streak;
         state.control = fairNext(t);
         state.streak = null;
-        toast(`🔥 ${teamName(t)} har ${CHALLENGE_AFTER} rätt i rad – ${teamName(state.control)} väljer nästa`);
+        toast(`🔥 ${teamName(t)} har ${count} rätt i rad – ${teamName(state.control)} väljer nästa`);
       }
     }
     state.phase = allUsed ? "winner" : "standings";
@@ -247,7 +247,7 @@
     state.q = null;
     clearMedia();
     if (q.result !== null) {
-      state.streak = { team: q.picker, count: 0 };
+      // The streak lives on: every further correct answer in a row brings a new spärrfråga
       state.control = q.picker;
       toast(`🔓 Spärren klarad – ${teamName(q.picker)} väljer nästa`);
     } else {
@@ -259,13 +259,13 @@
     render();
   }
 
-  // Esc on an unanswered spärrfråga: skip it (the question stays unused) and let the team keep control
+  // Esc on an unanswered spärrfråga: skip it (the question stays unused) and let the team keep control.
+  // The streak is kept, so the team's next correct answer brings a new spärrfråga.
   function skipChallenge() {
     snapshot();
     stopTimer();
     state.q = null;
     clearMedia();
-    state.streak = { team: state.control, count: 0 };
     state.phase = "board";
     toast("Spärrfrågan hoppades över");
     render();
@@ -564,7 +564,7 @@
       })
       .join("");
     $("standings-next").innerHTML = state.pendingChallenge
-      ? `<span class="challenge-warn">🔥 <b>${esc(teamName(state.streak.team))}</b> har ${CHALLENGE_AFTER} rätt i rad – nu väntar en spärrfråga!</span>`
+      ? `<span class="challenge-warn">🔥 <b>${esc(teamName(state.streak.team))}</b> har ${state.streak.count} rätt i rad – nu väntar en spärrfråga!</span>`
       : `<b>${esc(teamName(state.control))}</b> väljer nästa · ${left} ${left === 1 ? "fråga" : "frågor"} kvar`;
     $("standings-hint").textContent = state.pendingChallenge ? "Enter = till spärrfrågan" : "Enter = till brädet";
     // Grow the bars from zero so the change is visible
@@ -822,7 +822,6 @@
         if (state.pendingChallenge) {
           if (k !== "Escape") return startChallenge();
           state.pendingChallenge = false;
-          state.streak = { team: state.streak.team, count: 0 };
           toast("Spärrfrågan hoppades över");
         }
         state.lastDelta = null; // S on the board later shows the scores without old +/−
