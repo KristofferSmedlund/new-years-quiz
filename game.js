@@ -12,7 +12,7 @@
   const shoutPenalty = (r) => Math.round(VALUES[r] * SHOUT_PENALTY);
   const OPEN_SECONDS = G.openSeconds || 20; // time for the other teams after the picking team misses
   const CHALLENGES = G.challenges || [];
-  const CHALLENGE_AFTER = G.challengeAfter ?? 3; // correct answers in a row before a spärrfråga (0 = off)
+  const CHALLENGE_AFTER = G.challengeAfter ?? 3; // correct answers in a row before a streakfråga (0 = off)
   const CHALLENGE_SECONDS = G.challengeSeconds || 30;
   const ADJUST_STEP = VALUES[0];
   const MAX_TEAMS = 5;
@@ -30,7 +30,7 @@
   //   picker: the team that chose the square; it answers first.
   //   open: false while the picker answers; true after it misses (other teams may shout).
   //   result: index of the team that answered correctly, or null
-  //   challenge: index into G.challenges when this is a spärrfråga (c/r unused), else undefined
+  //   challenge: index into G.challenges when this is a streakfråga (c/r unused), else undefined
   // streak: { team, count } – correct answers in a row by the team in control
   // picks: how many board questions each team has chosen (used to pass control fairly)
   const fresh = () => ({
@@ -79,6 +79,7 @@
     timer.remaining = state.q?.remaining ?? TIMER_SECONDS;
     timer.lastWhole = Math.ceil(timer.remaining);
     toast("Ångrat");
+    Pingis.clear();
     render();
   }
 
@@ -148,7 +149,7 @@
   const teamName = (i) => state.teams[i]?.name ?? "";
 
   // Handing control to another team by hand ends the current streak, so a team can't reach
-  // a spärrfråga with picks it didn't make in a row.
+  // a streakfråga with picks it didn't make in a row.
   function setControl(i) {
     state.control = i;
     if (state.streak && state.streak.team !== i) state.streak = null;
@@ -216,7 +217,7 @@
     if (!allUsed && state.streak && CHALLENGE_AFTER > 0 && state.streak.count >= CHALLENGE_AFTER) {
       if (challengeReady()) state.pendingChallenge = true;
       else {
-        // No spärrfrågor left: the streak simply ends and control passes on
+        // No streakfrågor left: the streak simply ends and control passes on
         const { team: t, count } = state.streak;
         state.control = fairNext(t);
         state.streak = null;
@@ -247,9 +248,9 @@
     state.q = null;
     clearMedia();
     if (q.result !== null) {
-      // The streak lives on: every further correct answer in a row brings a new spärrfråga
+      // The streak lives on: every further correct answer in a row brings a new streakfråga
       state.control = q.picker;
-      toast(`🔓 Spärren klarad – ${teamName(q.picker)} väljer nästa`);
+      toast(`🔥 Streaken lever – ${teamName(q.picker)} väljer nästa`);
     } else {
       state.streak = null;
       state.control = fairNext(q.picker);
@@ -259,28 +260,28 @@
     render();
   }
 
-  // Esc on an unanswered spärrfråga: skip it (the question stays unused) and let the team keep control.
-  // The streak is kept, so the team's next correct answer brings a new spärrfråga.
+  // Esc on an unanswered streakfråga: skip it (the question stays unused) and let the team keep control.
+  // The streak is kept, so the team's next correct answer brings a new streakfråga.
   function skipChallenge() {
     snapshot();
     stopTimer();
     state.q = null;
     clearMedia();
     state.phase = "board";
-    toast("Spärrfrågan hoppades över");
+    toast("Streakfrågan hoppades över");
     render();
   }
 
   const isChallenge = (q) => q && q.challenge !== undefined;
-  // A spärrfråga whose answer was shown (Enter, or time ran out) but that nobody has judged yet
+  // A streakfråga whose answer was shown (Enter, or time ran out) but that nobody has judged yet
   const challengeUnjudged = (q) => isChallenge(q) && q.result === null && !q.out.length;
   // Once anyone has been judged, points and streaks have changed: the square can't be put back
   const anyJudged = (q) => q.out.length > 0 || q.result !== null;
   const qItem = (q) =>
-    isChallenge(q) ? CHALLENGES[q.challenge] || { q: "(spärrfråga saknas)", a: "" } : G.categories[q.c].questions[q.r] || { q: "(fråga saknas)", a: "" };
+    isChallenge(q) ? CHALLENGES[q.challenge] || { q: "(streakfråga saknas)", a: "" } : G.categories[q.c].questions[q.r] || { q: "(fråga saknas)", a: "" };
   const qKey = (q) => (isChallenge(q) ? "ch" + q.challenge : key(q.c, q.r));
 
-  // Show the answer without judging. A spärrfråga keeps its team so it can still be judged.
+  // Show the answer without judging. A streakfråga keeps its team so it can still be judged.
   function reveal() {
     const q = state.q;
     q.revealed = true;
@@ -302,7 +303,7 @@
   function teamAnswers(i) {
     const q = state.q;
     if (q.revealed || q.result !== null || i >= state.teams.length) return;
-    if (isChallenge(q)) return toast("Spärrfrågan är bara för " + teamName(q.picker));
+    if (isChallenge(q)) return toast("Streakfrågan är bara för " + teamName(q.picker));
     if (!q.open) return toast(teamName(q.picker) + " svarar först – N om fel, sedan fritt fram");
     if (q.out.includes(i)) return toast(teamName(i) + " har redan svarat fel");
     if (q.answering === i) return;
@@ -319,12 +320,13 @@
     const i = q.answering;
     q.answering = null;
     if (isChallenge(q)) {
-      // Spärrfråga: no points, no open window – pass or fail decides control
+      // Streakfråga: no points, no open window – pass or fail decides control
       q.revealed = true;
       stopTimer();
       if (correct) { q.result = i; sfx.correct(); flashTeam(i, "good"); }
       else { q.out.push(i); sfx.wrong(); flashTeam(i, "bad"); }
-      return render();
+      render();
+      return correct ? Pingis.correct(0, true) : Pingis.wrong(true);
     }
     if (correct) {
       state.teams[i].score += currentValue();
@@ -359,6 +361,8 @@
       }
     }
     render();
+    if (correct) Pingis.correct(currentValue());
+    else Pingis.wrong();
   }
 
   function adjustScore(delta) {
@@ -373,6 +377,7 @@
     $("scorebar").classList.toggle("off", state.phase === "setup" || state.phase === "standings");
     $("help").classList.toggle("hidden", !ui.help);
     $("adjust").classList.toggle("hidden", !ui.adjust);
+    if (state.phase !== "question") Pingis.clear();
 
     if (state.phase === "setup") renderSetup();
     if (state.phase === "board") renderBoard();
@@ -440,7 +445,7 @@
     const ch = isChallenge(q);
     const item = qItem(q);
     $("question").classList.toggle("challenge", ch);
-    $("q-category").textContent = ch ? "🔒 Spärrfråga" : G.categories[q.c].name;
+    $("q-category").textContent = ch ? "Streakfråga" : G.categories[q.c].name;
     $("q-value").textContent = ch ? "🔥".repeat(CHALLENGE_AFTER) + " " + teamName(q.picker) : VALUES[q.r];
     $("q-text").textContent = item.q;
 
@@ -462,10 +467,10 @@
 
     // Status line
     let status = "";
-    if (ch && q.result !== null) status = `<span class="correct">🔓 Spärren klarad – ${esc(teamName(q.result))} behåller kontrollen</span>`;
+    if (ch && q.result !== null) status = `<span class="correct">🔥 Streaken lever – ${esc(teamName(q.result))} väljer nästa</span>`;
     else if (ch && q.out.length) status = `<span class="wrong">Streaken bruten! ${esc(teamName(fairNext(q.picker)))} väljer nästa</span>`;
-    else if (ch && q.revealed) status = `<span class="answering">Klarade ${esc(teamName(q.picker))} spärren? J = ja · N = nej</span>`;
-    else if (ch && q.answering !== null && timer.remaining > 0) status = `<span class="answering">${esc(teamName(q.answering))} måste klara spärren för att fortsätta</span>`;
+    else if (ch && q.revealed) status = `<span class="answering">Klarade ${esc(teamName(q.picker))} streakfrågan? J = ja · N = nej</span>`;
+    else if (ch && q.answering !== null && timer.remaining > 0) status = `<span class="answering">${esc(teamName(q.answering))} svarar för att behålla streaken</span>`;
     else if (q.result !== null) status = `<span class="correct">✓ ${esc(teamName(q.result))} +${VALUES[q.r]}</span>`;
     else if (q.revealed) status = `<span class="wrong">Ingen fick rätt</span>`;
     else if (!q.open && timer.remaining <= 0) status = `<span class="wrong">Tiden är ute för ${esc(teamName(q.picker))}!</span>`;
@@ -499,6 +504,7 @@
     if (state.phase !== "question" || !state.q) return;
     const t = $("timer");
     const whole = Math.ceil(timer.remaining);
+    Pingis.nerves(timer.running && whole > 0 && whole <= 10 ? whole : null);
     $("timer-num").textContent = whole;
     const total = isChallenge(state.q) ? CHALLENGE_SECONDS : state.q.open ? OPEN_SECONDS : TIMER_SECONDS;
     $("timer-fill").style.width = Math.min(100, (timer.remaining / total) * 100) + "%";
@@ -564,9 +570,9 @@
       })
       .join("");
     $("standings-next").innerHTML = state.pendingChallenge
-      ? `<span class="challenge-warn">🔥 <b>${esc(teamName(state.streak.team))}</b> har ${state.streak.count} rätt i rad – nu väntar en spärrfråga!</span>`
+      ? `<span class="challenge-warn">🔥 <b>${esc(teamName(state.streak.team))}</b> har ${state.streak.count} rätt i rad – dags för streakfrågan!</span>`
       : `<b>${esc(teamName(state.control))}</b> väljer nästa · ${left} ${left === 1 ? "fråga" : "frågor"} kvar`;
-    $("standings-hint").textContent = state.pendingChallenge ? "Enter = till spärrfrågan" : "Enter = till brädet";
+    $("standings-hint").textContent = state.pendingChallenge ? "Enter = till streakfrågan" : "Enter = till brädet";
     // Grow the bars from zero so the change is visible
     requestAnimationFrame(() =>
       requestAnimationFrame(() =>
@@ -785,17 +791,17 @@
       } else if (k === "Backspace") {
         if (open && q.open && q.answering !== null) { q.answering = null; render(); }
       } else if (k === "j" || k === "n") {
-        // A spärrfråga can still be judged after its answer is shown
+        // A streakfråga can still be judged after its answer is shown
         if (open || challengeUnjudged(q)) judge(k === "j");
       } else if (k === "Enter") {
         if (!q.revealed) reveal();
-        else if (challengeUnjudged(q)) toast("Döm spärrfrågan först: J = klarad, N = fel");
+        else if (challengeUnjudged(q)) toast("Döm streakfrågan först: J = klarad, N = fel");
         else if (isChallenge(q)) closeChallenge();
         else closeQuestion();
       } else if (k === "Escape") {
         if (isChallenge(q)) {
           if (!q.revealed) skipChallenge();
-          else if (challengeUnjudged(q)) toast("Döm spärrfrågan först: J = klarad, N = fel");
+          else if (challengeUnjudged(q)) toast("Döm streakfrågan först: J = klarad, N = fel");
           else closeChallenge();
         } else if (q.revealed) closeQuestion();
         else if (anyJudged(q)) { reveal(); toast("Någon har redan svarat – rutan kan inte sparas, svaret visas"); }
@@ -822,7 +828,7 @@
         if (state.pendingChallenge) {
           if (k !== "Escape") return startChallenge();
           state.pendingChallenge = false;
-          toast("Spärrfrågan hoppades över");
+          toast("Streakfrågan hoppades över");
         }
         state.lastDelta = null; // S on the board later shows the scores without old +/−
         state.phase = "board";

@@ -248,7 +248,7 @@ button.big { font-size: 4vh; padding: 1.5vh 5vh; border-color: var(--gold); }
   padding: 1vh 3vh; border-radius: 1vh; font-size: 2.4vh;
 }
 
-/* ---------- Spärrfråga ---------- */
+/* ---------- Streakfråga ---------- */
 #question.challenge { background: radial-gradient(ellipse at center, #3a0d12 0%, #12060a 70%); }
 #question.challenge .q-head { color: #ff7a7a; }
 #question.challenge #q-category { color: #ff8a8a; animation: pulse 0.9s ease-in-out infinite alternate; }
@@ -258,3 +258,33 @@ button.big { font-size: 4vh; padding: 1.5vh 5vh; border-color: var(--gold); }
 .challenge-warn { color: #ff8a8a; }
 .challenge-warn b { color: var(--gold-hi); }
 #q-status .risk { color: var(--bad); white-space: nowrap; }
+
+/* ---------- Pingis ---------- */
+/* Covers everything above the scorebar and clips there, so he rises from behind it */
+#pingis { position: fixed; inset: 0 0 15vh; z-index: 5; overflow: hidden; pointer-events: none; }
+.rabbit { position: absolute; }
+.rabbit img { display: block; height: 100%; width: auto; }
+.rabbit.happy { right: 2vw; bottom: -2vh; height: 40vh; transform-origin: bottom; }
+.rabbit.judge { right: 1vw; bottom: 11vh; height: 26vh; }
+.rabbit.nervous { left: 0.5vw; bottom: -7vh; height: 25vh; animation: peek 0.5s ease-out; }
+.rabbit.nervous img { animation: shake 0.12s linear infinite; }
+@keyframes peek { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(var(--shake), calc(var(--shake) * -0.6)); }
+  75% { transform: translate(calc(var(--shake) * -1), calc(var(--shake) * 0.6)); }
+}
+.bubble {
+  position: absolute; background: #fff; color: #1a1626; border-radius: 2vh; padding: 0.8vh 2vh;
+  font-size: 2.8vh; font-weight: 800; line-height: 1.2; text-align: center; white-space: nowrap;
+}
+.bubble b { display: block; font-size: 4.2vh; color: #1f8a4f; }
+.bubble::after { content: ""; position: absolute; border: 1.2vh solid transparent; }
+.happy .bubble { right: 92%; top: 12%; }
+.happy .bubble::after { left: 99%; top: 50%; margin-top: -1.2vh; border-left-color: #fff; }
+.judge .bubble { right: 25%; bottom: 103%; }
+.judge .bubble::after { top: 98%; right: 5vh; border-top-color: #fff; }
+.carrot, .bit { position: absolute; top: 0; font-style: normal; }
+.carrot { font-size: 5vh; }
+.bit { width: 1.1vh; height: 2vh; background: var(--gold); }
+.bit:nth-child(even) { background: var(--gold-hi); }

@@ -10,6 +10,10 @@ Tryck **F** för helskärm på TV:n.
 3. Spelet sparas automatiskt i webbläsaren. Om sidan laddas om fortsätter det där ni var.
    **Shift+R två gånger** = börja om från noll.
 
+## Pingis
+Kaninen Pingis reagerar på rätt och fel svar (även på streakfrågor) och blir nervös de sista tio sekunderna.
+Allt ligger i `pingis.js`. Pratbubblornas texter ändras i `LINES` högst upp.
+
 ## Så går en runda
 1. Laget som har kontrollen (**"Väljer"**) väljer en ruta – och svarar själva först.
 2. Läs upp frågan och tryck **Mellanslag** för att starta timern (45 s).
@@ -24,17 +28,17 @@ Tryck **F** för helskärm på TV:n.
 6. **Enter** igen visar ställningen (poäng, vad som hände på frågan och vem som väljer nästa).
    **Enter** en gång till går tillbaka till brädet. När alla rutor är spelade kommer vinnarskärmen direkt.
 
-### Spärrfråga (stoppar långa sviter)
-Ett lag som får **3 rätt i rad** får 🔥🔥🔥 och måste klara en **spärrfråga** innan de får välja igen.
-Sviten fortsätter efter en klarad spärrfråga, så **varje** rätt svar i rad därefter (4, 5, …) ger en ny spärrfråga.
-Ställningen säger till, och **Enter** öppnar spärrfrågan (30 s, bara det laget svarar, inga poäng).
+### Streakfråga (stoppar långa sviter)
+Ett lag som får **3 rätt i rad** får 🔥🔥🔥 och måste klara en **streakfråga** innan de får välja igen.
+Sviten fortsätter efter en klarad streakfråga, så **varje** rätt svar i rad därefter (4, 5, …) ger en ny streakfråga.
+Ställningen säger till, och **Enter** öppnar streakfrågan (30 s, bara det laget svarar, inga poäng).
 - **J** = klarad: laget behåller kontrollen och sviten fortsätter.
 - **N** / tiden ute: sviten bryts och kontrollen går till laget som valt **minst antal frågor**
   (lika → lägst poäng). Så får alla lag välja, utan att ett svagt lag får välja gång på gång.
 - **Enter** visar svaret – döm sedan med **J**/**N**.
-- **Esc** hoppar över spärrfrågan (innan svaret visats). Sviten fortsätter även då.
+- **Esc** hoppar över streakfrågan (innan svaret visats). Sviten fortsätter även då.
 
-Spärrfrågorna skrivs i `challenges` i `questions.js` och används i tur och ordning.
+Streakfrågorna skrivs i `challenges` i `questions.js` och används i tur och ordning.
 `challengeAfter` (0 = av) och `challengeSeconds` styr regeln.
 
 ## Tangenter

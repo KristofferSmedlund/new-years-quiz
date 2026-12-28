@@ -33,10 +33,10 @@ window.GAME = {
   shoutPenalty: 0.5, // fel svar efter att ha ropat kostar så här stor del av frågans värde (0 = inget avdrag)
                      // laget som valde frågan får aldrig avdrag
 
-  // Spärrfråga: efter så här många rätt i rad måste laget klara en svår fråga för att
+  // Streakfråga: efter så här många rätt i rad måste laget klara en svår fråga för att
   // få fortsätta välja. Klarar de den behåller de kontrollen (inga poäng). Svarar de fel går
   // kontrollen till laget som valt minst antal frågor. Sviten fortsätter efter en klarad
-  // spärrfråga, så varje rätt svar i rad därefter ger en ny spärrfråga. 0 = av.
+  // streakfråga, så varje rätt svar i rad därefter ger en ny streakfråga. 0 = av.
   challengeAfter: 3,
   challengeSeconds: 30,
 

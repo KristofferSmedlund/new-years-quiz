@@ -78,7 +78,7 @@
   // Ids: "2-3" = category 2, row 3. "s-0" = first challenge question.
   const find = (id) => {
     const [c, r] = id.split("-");
-    if (c === "s") return challenges[r] && { q: challenges[r], where: `🔒 Spärrfråga ${+r + 1}` };
+    if (c === "s") return challenges[r] && { q: challenges[r], where: `🔥 Streakfråga ${+r + 1}` };
     const q = G.categories[c]?.questions[r];
     return q && { q, where: `${G.categories[c].name} · ${G.values[r]}` };
   };
@@ -96,7 +96,7 @@
       <div class="cat">${esc(c.name)}</div>
       <div class="row">${c.questions.map((_, r) => cell(`${ci}-${r}`, G.values[r])).join("")}</div>`).join("") +
       (challenges.length ? `
-      <div class="cat">🔒 Spärrfrågor (i tur och ordning)</div>
+      <div class="cat">🔥 Streakfrågor (i tur och ordning)</div>
       <div class="row challenges">${challenges.map((_, i) => cell(`s-${i}`, i + 1)).join("")}</div>` : "") + `
       <div class="tools"><button data-open="lista">Hela listan</button><button data-reset>Nollställ</button></div>`;
   }
@@ -124,7 +124,7 @@
     </table>`;
   $("list").innerHTML = `<button class="back" data-back>‹ Tillbaka</button><h1>Facit – ${esc(G.title)}</h1>` +
     G.categories.map((c) => table(c.name, c.questions, (i) => G.values[i])).join("") +
-    (challenges.length ? table("🔒 Spärrfrågor (i tur och ordning)", challenges, (i) => i + 1) : "");
+    (challenges.length ? table("🔥 Streakfrågor (i tur och ordning)", challenges, (i) => i + 1) : "");
 
   // The view lives in the address, so the phone's own back gesture works too
   function show() {
