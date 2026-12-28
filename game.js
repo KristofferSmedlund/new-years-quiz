@@ -449,9 +449,10 @@
   function renderSongButton() {
     const b = $("song-btn");
     b.classList.toggle("hidden", !song);
+    $("whole-btn").classList.toggle("hidden", !song || song.to !== Infinity); // only with the answer
     if (!song) return;
     const { el, from, to } = song;
-    const atStart = el.currentTime <= from + 0.05;
+    const atStart = !el.currentTime || el.currentTime === from;
     b.textContent = !el.paused ? "⏸ Pausa (V)" : el.ended || el.currentTime >= to ? "↻ Spela igen (V)" : atStart ? "▶ Spela låten (V)" : "▶ Fortsätt (V)";
   }
 
@@ -476,7 +477,7 @@
     const s = song;
     if (!s) return;
     const { el } = s;
-    if (el.ended || el.currentTime < s.from || el.currentTime >= s.to) el.currentTime = s.from;
+    if (el.ended || !el.currentTime || el.currentTime >= s.to) el.currentTime = s.from;
     el.play().catch(() => {});
     // Checked every frame: "timeupdate" is too coarse and would give away the first word
     const watch = () => {
@@ -485,6 +486,14 @@
       else requestAnimationFrame(watch);
     };
     requestAnimationFrame(watch);
+  }
+
+  // With the answer shown: the whole clip from the start, cue and answer together
+  function playWholeClip() {
+    if (!song || song.to !== Infinity) return;
+    clearTimeout(song.delay);
+    song.el.currentTime = 0;
+    song.el.play().catch(() => {});
   }
 
   function toggleSong() {
@@ -780,8 +789,9 @@
   $("help-icon").addEventListener("click", () => { ui.help = !ui.help; render(); });
 
   // Mouse/touch buttons. They never take focus, so Space and Enter keep working as game keys.
-  for (const id of ["song-btn", "mute-icon"]) $(id).addEventListener("mousedown", (e) => e.preventDefault());
+  for (const id of ["song-btn", "whole-btn", "mute-icon"]) $(id).addEventListener("mousedown", (e) => e.preventDefault());
   $("song-btn").addEventListener("click", () => { if (song) toggleSong(); });
+  $("whole-btn").addEventListener("click", playWholeClip);
   $("mute-icon").addEventListener("click", toggleMute);
 
   function toggleMute() {
@@ -919,6 +929,8 @@
         }
       } else if (k === "v") {
         toggleVideo();
+      } else if (k === "l") {
+        playWholeClip();
       } else if (k === "Tab") {
         e.preventDefault();
       }

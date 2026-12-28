@@ -124,9 +124,9 @@ window.GAME = {
         },
         {
           read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",
-          q: "I've been touring stateside\nKissing my …",
-          a: "Swedish boy over FaceTime",
-          audio: { src: "media/lyrics-300.m4a", stop: 3.1 },
+          q: "I've been touring stateside\nKissing …",
+          a: "my Swedish boy over FaceTime",
+          audio: { src: "media/lyrics-300.m4a", stop: 2.8 },
         },
         {
           read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",

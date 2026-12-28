@@ -136,7 +136,9 @@ button.big { font-size: 4vh; padding: 1.5vh 5vh; border-color: var(--gold); }
 #q-media img { height: 100%; width: auto; object-fit: contain; }
 #q-media-nav { font-size: 2.2vh; color: var(--muted); }
 #q-media-nav:empty { display: none; }
-#song-btn { font-size: 3.2vh; font-weight: 800; padding: 1.2vh 4vh; border-radius: 5vh; border-color: var(--gold); }
+#song-btns { display: flex; gap: 2vh; }
+#song-btns:not(:has(button:not(.hidden))) { display: none; }
+#song-btns button { font-size: 3.2vh; font-weight: 800; padding: 1.2vh 4vh; border-radius: 5vh; border-color: var(--gold); }
 
 #q-status { font-size: 4vh; font-weight: 800; min-height: 5vh; text-align: center; }
 #q-status .answering { color: var(--gold-hi); animation: pulse 0.8s ease-in-out infinite alternate; }
