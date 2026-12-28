@@ -56,7 +56,7 @@ Streakfrågorna skrivs i `challenges` i `questions.js` och används i tur och or
 | | Esc | Avbryt frågan, rutan går att välja igen (bara innan någon svarat – sedan visas svaret) |
 | | + | +15 sekunder |
 | | ← / → | Bläddra bilder/klipp |
-| | V | Spela/pausa video |
+| | V | Spela/pausa video eller låt |
 | Alltid | U | Ångra senaste poäng (flera steg) |
 | | P | Justera poäng: siffra = lag, ↑/↓ = ±100, Esc = klar |
 | | M | Ljud av/på |
@@ -73,6 +73,21 @@ Streakfrågorna skrivs i `challenges` i `questions.js` och används i tur och or
     { type: "video", src: "media/klipp2.mp4" } ] }
 { q: "...", a: "...", answerMedia: { type: "image", src: "media/facit.jpg" } }
 ```
+### Låttexter
+`layout: "lyrics"` på en kategori visar frågorna som låttext: varje `\n` blir en rad, och `…` blir en lucka som svaret fyller i.
+
+### Låtklipp
+```js
+{ q: "...", a: "...", audio: { src: "media/lyrics-100.m4a", stop: 8 } }
+```
+**V** spelar från början fram till `stop` (sekunder). När svaret visas fortsätter låten med raden som saknades.
+
+Klipp ut biten ur en egen ljudfil (macOS, tider i sekunder: start, där texten saknas, slut):
+```sh
+swift tools/klipp.swift ~/Music/låt.mp3 lyrics-100 42 50 55
+```
+Filen hamnar i `media/` och skriptet skriver ut raden till `questions.js`. Lägg bara klippen i repot, inte hela låten.
+
 `read` visas bara i `facit.html` (med skärmtexten under), aldrig på TV:n.
 
 Fel svar efter att ha **ropat** kostar halva frågans värde (−50 till −250). Laget som valde

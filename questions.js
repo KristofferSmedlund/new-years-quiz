@@ -23,6 +23,10 @@
 //  Bild/video som bara visas tillsammans med svaret:
 //    { q: "...", a: "...", answerMedia: { type: "image", src: "media/facit.jpg" } }
 //
+//  Låtklipp (V spelar fram till `stop` sekunder, resten spelas när svaret visas):
+//    { q: "...", a: "...", audio: { src: "media/lyrics-100.m4a", stop: 8 } }
+//    Klipp ut det med tools/klipp.swift, se README.
+//
 //  Lägg filerna i mappen media/. Kör facit.html för att få ett fusklapp att skriva ut.
 
 window.GAME = {
@@ -103,32 +107,38 @@ window.GAME = {
     },
     {
       name: "Finish the lyrics",
+      layout: "lyrics", // låttext: "…" blir en lucka där svaret dyker upp
       // Hela kategorin: Spotifys mest spelade låtar i Sverige 2026. \n = ny rad på skärmen.
       questions: [
         {
           read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",
           q: "Mitt hjärta dunk du dunkar\nDu gör mig galen\nHej hej – …",
           a: "Jag vill ha dig",
+          audio: { src: "media/lyrics-100.m4a", stop: 5.48 },
         },
         {
           read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",
           q: "Till alla flickor vi har försakat\nTill alla er som trott\nPå allting som vi gjort\n…",
           a: "Vill ni följa med oss västerut?",
+          audio: { src: "media/lyrics-200.m4a", stop: 8.78 },
         },
         {
           read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",
-          q: "I've been moving stateside\nKissing my …",
+          q: "I've been touring stateside\nKissing my …",
           a: "Swedish boy over FaceTime",
+          audio: { src: "media/lyrics-300.m4a", stop: 3.1 },
         },
         {
           read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",
           q: "And when I'm back in Chicago, I feel it\nAnother version of me, I was in it\n…",
           a: "I wave goodbye to the end of beginning",
+          audio: { src: "media/lyrics-400.m4a", stop: 12.35 },
         },
         {
           read: "Spotifys mest spelade i Sverige 2026 – fortsätt texten!",
           q: "Oh-oh-oh, I'm done hidin', now I'm shinin' like I'm born to be\nOh, our time, no fears, no lies\n…",
           a: "That's who we're born to be",
+          audio: { src: "media/lyrics-500.m4a", stop: 12.26 },
         },
       ],
     },

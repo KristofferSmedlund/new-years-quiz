@@ -106,6 +106,25 @@ button.big { font-size: 4vh; padding: 1.5vh 5vh; border-color: var(--gold); }
 }
 #question.has-media #q-text { font-size: 4.5vh; }
 #q-text:empty { display: none; }
+
+/* Lyrics: big left-aligned lines, earlier ones dimmed, the answer fills the gap */
+#question.lyrics #q-text {
+  flex: 1; align-self: flex-start; width: 80vw; max-width: 80vw; display: flex; flex-direction: column; justify-content: center; gap: 2vh;
+  font-size: min(6.4vh, 3.6vw); font-weight: 800; text-align: left; text-wrap: balance;
+}
+#question.lyrics .line { opacity: var(--dim); animation: line-in 0.5s ease-out calc(var(--i) * 0.35s) backwards; }
+#question.lyrics .gap {
+  display: inline-block; width: 6em; height: 1.1em; vertical-align: -0.2em; border-radius: 1.2vh;
+  background: #e6c15a22; border: 0.35vh dashed var(--gold); animation: pulse 0.8s ease-in-out infinite alternate;
+}
+#question.lyrics .gap.filled {
+  display: inline; width: auto; height: auto; vertical-align: baseline; border: 0; border-radius: 0;
+  background: linear-gradient(90deg, var(--gold) 50%, #e6c15a33 50%) 100% 0 / 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sing 1.2s linear forwards;
+}
+@keyframes line-in { from { opacity: 0; transform: translateY(2vh); } }
+@keyframes sing { to { background-position: 0 0; } }
 #q-media { flex: 1; min-height: 35vh; display: flex; align-items: center; justify-content: center; width: 100%; }
 #q-media:empty { display: none; }
 #q-media img, #q-media video {

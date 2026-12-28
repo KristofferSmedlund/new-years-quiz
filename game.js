@@ -309,6 +309,7 @@
     if (q.answering === i) return;
     q.answering = i; // a different digit switches team if the host picked the wrong one
     stopTimer();
+    song?.el.pause();
     sfx.buzzIn();
     render();
   }
@@ -432,11 +433,77 @@
     return img;
   }
 
+  // ---------- Song clip (item.audio = { src, stop }) ----------
+  // One file per question: 0 → stop is the cue, stop → the end is the missing line.
+  let song = null; // { el, key, from, to, delay }
+
+  function clearSong() {
+    if (!song) return;
+    clearTimeout(song.delay);
+    song.el.pause();
+    song = null;
+  }
+
+  function syncSong(q, item) {
+    const key = item.audio ? qKey(q) + (q.revealed ? "-a" : "") : "";
+    if ((song?.key ?? "") === key) return;
+    clearSong();
+    if (!key) return;
+    const el = new Audio(item.audio.src);
+    el.preload = "auto";
+    el.muted = ui.muted;
+    const { stop } = item.audio;
+    const s = (song = { el, key, from: q.revealed ? stop : 0, to: q.revealed ? Infinity : stop, delay: 0 });
+    el.addEventListener("error", () => { if (song === s) toast("Hittar inte ljudfilen " + item.audio.src); });
+    // Let the right/wrong sound finish before the song continues
+    if (q.revealed) s.delay = setTimeout(playSong, 800);
+  }
+
+  function playSong() {
+    const s = song;
+    if (!s) return;
+    const { el } = s;
+    if (el.ended || el.currentTime < s.from || el.currentTime >= s.to) el.currentTime = s.from;
+    el.play().catch(() => {});
+    // Checked every frame: "timeupdate" is too coarse and would give away the first word
+    const watch = () => {
+      if (song !== s || el.paused) return;
+      if (el.currentTime >= s.to) { el.pause(); el.currentTime = s.to; }
+      else requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+  }
+
+  function toggleSong() {
+    clearTimeout(song.delay);
+    if (song.el.paused) playSong(); else song.el.pause();
+  }
+
   function clearMedia() {
+    clearSong();
+    $("q-text").dataset.key = ""; // lyrics animate in again next time
     for (const id of ["q-media", "q-answer"]) {
       $(id).innerHTML = "";
       $(id).dataset.key = "";
     }
+  }
+
+  // Lyrics: one row per line, "…" is a gap that the answer fills in.
+  // Only rebuilt when something changes, so the animations don't restart on every render.
+  function renderLyrics(q, item) {
+    const box = $("q-text");
+    const k = qKey(q);
+    if (box.dataset.key !== k && box.dataset.key !== k + "-a") {
+      const lines = item.q.split("\n");
+      box.innerHTML = lines
+        .map((l, i) => `<div class="line" style="--i:${i};--dim:${[1, 0.62, 0.4, 0.25][Math.min(3, lines.length - 1 - i)]}">` +
+          esc(l).replace("…", '<span class="gap"></span>') + "</div>")
+        .join("");
+    }
+    const gap = box.querySelector(".gap");
+    gap.classList.toggle("filled", q.revealed);
+    gap.textContent = q.revealed ? item.a : "";
+    box.dataset.key = k + (q.revealed ? "-a" : "");
   }
 
   function renderQuestion() {
@@ -447,7 +514,10 @@
     $("question").classList.toggle("challenge", ch);
     $("q-category").textContent = ch ? "Streakfråga" : G.categories[q.c].name;
     $("q-value").textContent = ch ? "🔥".repeat(CHALLENGE_AFTER) + " " + teamName(q.picker) : VALUES[q.r];
-    $("q-text").textContent = item.q;
+    const lyrics = !ch && G.categories[q.c].layout === "lyrics" && item.q.includes("…");
+    $("question").classList.toggle("lyrics", lyrics);
+    if (lyrics) renderLyrics(q, item);
+    else { $("q-text").textContent = item.q; $("q-text").dataset.key = ""; }
 
     // Media: only rebuilt when it changes, so a playing video is not restarted
     const media = asList(item.media);
@@ -459,11 +529,12 @@
       if (media.length) mBox.appendChild(mediaEl(media[q.mediaIndex]));
       mBox.dataset.key = mKey;
     }
+    syncSong(q, item);
     const current = media[q.mediaIndex];
     $("q-media-nav").textContent =
       media.length > 1
         ? `${q.mediaIndex + 1} / ${media.length}   ← →` + (current?.type === "video" ? "   ·   V = spela" : "")
-        : current?.type === "video" ? "V = spela / pausa" : "";
+        : current?.type === "video" || item.audio ? "V = spela / pausa" : "";
 
     // Status line
     let status = "";
@@ -488,7 +559,7 @@
     if (aBox.dataset.key !== aKey) {
       aBox.innerHTML = "";
       if (q.revealed) {
-        aBox.appendChild(document.createTextNode(item.a));
+        if (!lyrics) aBox.appendChild(document.createTextNode(item.a)); // lyrics show it in the gap
         for (const m of asList(item.answerMedia)) {
           const el = mediaEl(m);
           if (m.type === "video") { el.controls = false; el.autoplay = true; }
@@ -696,6 +767,7 @@
   $("help-icon").addEventListener("click", () => { ui.help = !ui.help; render(); });
 
   function toggleVideo() {
+    if (song) return toggleSong();
     const v = $("q-media").querySelector("video");
     if (!v) return;
     if (v.paused) v.play(); else v.pause();
@@ -751,6 +823,7 @@
     if (k === "m") {
       ui.muted = !ui.muted;
       document.querySelectorAll("video").forEach((v) => (v.muted = ui.muted));
+      if (song) song.el.muted = ui.muted;
       save();
       return toast(ui.muted ? "Ljud av" : "Ljud på");
     }
