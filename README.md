@@ -59,7 +59,7 @@ Streakfrågorna skrivs i `challenges` i `questions.js` och används i tur och or
 | | V | Spela/pausa video eller låt |
 | Alltid | U | Ångra senaste poäng (flera steg) |
 | | P | Justera poäng: siffra = lag, ↑/↓ = ±100, Esc = klar |
-| | M | Ljud av/på |
+| | M | Ljud av/på (🔇 syns uppe till höger när ljudet är av) |
 | | F | Helskärm |
 | | H | Hjälp |
 
@@ -80,7 +80,7 @@ Streakfrågorna skrivs i `challenges` i `questions.js` och används i tur och or
 ```js
 { q: "...", a: "...", audio: { src: "media/lyrics-100.m4a", stop: 8 } }
 ```
-**V** spelar från början fram till `stop` (sekunder). När svaret visas fortsätter låten med raden som saknades.
+**V** eller knappen på skärmen spelar från början fram till `stop` (sekunder). När svaret visas fortsätter låten med raden som saknades.
 
 Klipp ut biten ur en egen ljudfil (macOS, tider i sekunder: start, där texten saknas, slut):
 ```sh

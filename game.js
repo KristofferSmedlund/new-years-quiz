@@ -378,6 +378,7 @@
     $("scorebar").classList.toggle("off", state.phase === "setup" || state.phase === "standings");
     $("help").classList.toggle("hidden", !ui.help);
     $("adjust").classList.toggle("hidden", !ui.adjust);
+    $("mute-icon").classList.toggle("hidden", !ui.muted);
     if (state.phase !== "question") Pingis.clear();
 
     if (state.phase === "setup") renderSetup();
@@ -442,6 +443,16 @@
     clearTimeout(song.delay);
     song.el.pause();
     song = null;
+    renderSongButton();
+  }
+
+  function renderSongButton() {
+    const b = $("song-btn");
+    b.classList.toggle("hidden", !song);
+    if (!song) return;
+    const { el, from, to } = song;
+    const atStart = el.currentTime <= from + 0.05;
+    b.textContent = !el.paused ? "⏸ Pausa (V)" : el.ended || el.currentTime >= to ? "↻ Spela igen (V)" : atStart ? "▶ Spela låten (V)" : "▶ Fortsätt (V)";
   }
 
   function syncSong(q, item) {
@@ -455,6 +466,8 @@
     const { stop } = item.audio;
     const s = (song = { el, key, from: q.revealed ? stop : 0, to: q.revealed ? Infinity : stop, delay: 0 });
     el.addEventListener("error", () => { if (song === s) toast("Hittar inte ljudfilen " + item.audio.src); });
+    for (const type of ["play", "pause", "ended", "seeked"]) el.addEventListener(type, () => { if (song === s) renderSongButton(); });
+    renderSongButton();
     // Let the right/wrong sound finish before the song continues
     if (q.revealed) s.delay = setTimeout(playSong, 800);
   }
@@ -534,7 +547,7 @@
     $("q-media-nav").textContent =
       media.length > 1
         ? `${q.mediaIndex + 1} / ${media.length}   ← →` + (current?.type === "video" ? "   ·   V = spela" : "")
-        : current?.type === "video" || item.audio ? "V = spela / pausa" : "";
+        : current?.type === "video" ? "V = spela / pausa" : "";
 
     // Status line
     let status = "";
@@ -658,7 +671,7 @@
     $("winner-name").textContent = top.map((t) => t.name).join(" & ");
     $("winner-score").textContent = ranked[0].score + " poäng";
     $("ranking").innerHTML = ranked
-      .map((t, n) => `<li>${n + 1}. ${esc(t.name)}<span class="pts">${t.score}</span></li>`)
+      .map((t) => `<li>${1 + ranked.filter((o) => o.score > t.score).length}. ${esc(t.name)}<span class="pts">${t.score}</span></li>`)
       .join("");
     startFireworks();
   }
@@ -742,7 +755,7 @@
   }
 
   $("team-input").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { e.preventDefault(); addTeam(); }
+    if (e.key === "Enter" && !e.repeat) { e.preventDefault(); addTeam(); }
   });
   $("add-team").addEventListener("click", addTeam);
   $("start").addEventListener("click", startGame);
@@ -766,6 +779,20 @@
   document.addEventListener("pointerdown", () => audio(), { once: true });
   $("help-icon").addEventListener("click", () => { ui.help = !ui.help; render(); });
 
+  // Mouse/touch buttons. They never take focus, so Space and Enter keep working as game keys.
+  for (const id of ["song-btn", "mute-icon"]) $(id).addEventListener("mousedown", (e) => e.preventDefault());
+  $("song-btn").addEventListener("click", () => { if (song) toggleSong(); });
+  $("mute-icon").addEventListener("click", toggleMute);
+
+  function toggleMute() {
+    ui.muted = !ui.muted;
+    document.querySelectorAll("video").forEach((v) => (v.muted = ui.muted));
+    if (song) song.el.muted = ui.muted;
+    save();
+    $("mute-icon").classList.toggle("hidden", !ui.muted);
+    toast(ui.muted ? "Ljud av" : "Ljud på");
+  }
+
   function toggleVideo() {
     if (song) return toggleSong();
     const v = $("q-media").querySelector("video");
@@ -780,6 +807,9 @@
 
   document.addEventListener("keydown", (e) => {
     audio(); // the first key press unlocks sound in the browser
+    // A held key counts as one press, so nothing is skipped, undone or reset by accident.
+    // Arrows may repeat, and so may typing in the team name field.
+    if (e.repeat && !e.key.startsWith("Arrow") && (e.target.tagName !== "INPUT" || e.key === "Enter")) return e.preventDefault();
     if (e.target.tagName === "INPUT") {
       if (e.key === "Escape") e.target.blur();
       return;
@@ -790,7 +820,11 @@
 
     // Help overlay
     if (ui.help) {
-      if (k === "h" || k === "Escape") { ui.help = false; render(); }
+      if (k === "h" || k === "Escape") {
+        e.preventDefault(); // the start screen focuses the name field again: don't type the "h" there
+        ui.help = false;
+        render();
+      }
       return;
     }
     // Score-adjust mode
@@ -821,11 +855,7 @@
     }
     if (k === "h") { ui.help = true; return render(); }
     if (k === "m") {
-      ui.muted = !ui.muted;
-      document.querySelectorAll("video").forEach((v) => (v.muted = ui.muted));
-      if (song) song.el.muted = ui.muted;
-      save();
-      return toast(ui.muted ? "Ljud av" : "Ljud på");
+      return toggleMute();
     }
     if (k === "f") return toggleFullscreen();
     if (state.phase === "setup") {

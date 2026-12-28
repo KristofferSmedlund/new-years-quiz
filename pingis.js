@@ -74,7 +74,7 @@ window.Pingis = (() => {
     clear();
     const el = rabbit("happy", "happy", line(passedChallenge ? "passed" : "correct"), points);
     // Never cover the answer: shrink when it is wide and there is little room under it
-    const answer = document.getElementById("q-answer").getBoundingClientRect();
+    const answer = (document.querySelector("#question.lyrics .gap") ?? document.getElementById("q-answer")).getBoundingClientRect();
     const box = layer.getBoundingClientRect();
     const vh = innerHeight / 100;
     const room = answer.right > innerWidth * 0.62 ? box.bottom - answer.bottom - 2 * vh : 40 * vh;

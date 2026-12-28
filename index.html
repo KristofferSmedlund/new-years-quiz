@@ -20,7 +20,7 @@
     </div>
     <ol id="team-list"></ol>
     <button id="start" class="big">Starta spelet</button>
-    <p class="hint">H = hjälp med tangenter</p>
+    <p class="hint">Esc, sedan H = hjälp med tangenter</p>
   </section>
 
   <!-- Board -->
@@ -37,6 +37,7 @@
     <div id="q-text"></div>
     <div id="q-media"></div>
     <div id="q-media-nav"></div>
+    <button id="song-btn" class="hidden" tabindex="-1"></button>
     <div id="q-status"></div>
     <div id="q-answer"></div>
     <div id="timer">
@@ -71,6 +72,7 @@
   <!-- Overlays -->
   <!-- Hovering this icon shows the key list (must come before #help in the DOM) -->
   <div id="help-icon" title="Tangenter">⚙</div>
+  <button id="mute-icon" class="hidden" tabindex="-1" title="Slå på ljudet">🔇 Ljudet är av (M)</button>
   <div id="adjust" class="overlay hidden">
     <h2>Justera poäng</h2>
     <p>Siffra = välj lag &nbsp;·&nbsp; ↑ / ↓ = ±100 &nbsp;·&nbsp; Esc = klar</p>
@@ -100,11 +102,6 @@
           <dt>← / →</dt><dd>Bläddra bilder/klipp</dd>
           <dt>V</dt><dd>Spela / pausa video eller låt</dd>
         </dl>
-        <h3>Streakfråga (efter 3 rätt i rad, sedan efter varje rätt)</h3>
-        <dl>
-          <dt>J / N</dt><dd>Klarad = behåll kontrollen · Fel = nästa lag väljer</dd>
-          <dt>Esc</dt><dd>Hoppa över streakfrågan</dd>
-        </dl>
       </div>
       <div>
         <h3>Alltid</h3>
@@ -115,6 +112,11 @@
           <dt>F</dt><dd>Helskärm</dd>
           <dt>H</dt><dd>Den här hjälpen</dd>
           <dt>Shift+R (två gånger)</dt><dd>Nytt spel</dd>
+        </dl>
+        <h3>Streakfråga (efter 3 rätt i rad, sedan efter varje rätt)</h3>
+        <dl>
+          <dt>J / N</dt><dd>Klarad = behåll kontrollen · Fel = nästa lag väljer</dd>
+          <dt>Esc</dt><dd>Hoppa över streakfrågan</dd>
         </dl>
       </div>
     </div>

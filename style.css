@@ -136,6 +136,7 @@ button.big { font-size: 4vh; padding: 1.5vh 5vh; border-color: var(--gold); }
 #q-media img { height: 100%; width: auto; object-fit: contain; }
 #q-media-nav { font-size: 2.2vh; color: var(--muted); }
 #q-media-nav:empty { display: none; }
+#song-btn { font-size: 3.2vh; font-weight: 800; padding: 1.2vh 4vh; border-radius: 5vh; border-color: var(--gold); }
 
 #q-status { font-size: 4vh; font-weight: 800; min-height: 5vh; text-align: center; }
 #q-status .answering { color: var(--gold-hi); animation: pulse 0.8s ease-in-out infinite alternate; }
@@ -246,10 +247,11 @@ button.big { font-size: 4vh; padding: 1.5vh 5vh; border-color: var(--gold); }
 #adjust { top: 30%; }
 .overlay h2 { color: var(--gold); margin: 0 0 1vh; font-size: 4vh; }
 .overlay p { font-size: 2.4vh; color: var(--muted); margin: 0; }
-#help { text-align: left; max-height: 92vh; overflow-y: auto; }
+#help { text-align: left; width: min(92vw, 150vh); max-height: 96vh; overflow-y: auto; }
 .help-cols { display: flex; gap: 6vh; }
+.help-cols > div { flex: 1; }
 #help h3 { color: var(--gold); margin: 1.5vh 0 0.5vh; font-size: 2.4vh; }
-#help dl { display: grid; grid-template-columns: auto auto; gap: 0.5vh 2.5vh; margin: 0; font-size: 2.2vh; }
+#help dl { display: grid; grid-template-columns: auto 1fr; gap: 0.5vh 2.5vh; margin: 0; font-size: min(2.2vh, 1.4vw); }
 #help dt { font-weight: 800; color: var(--gold-hi); }
 #help dd { margin: 0; }
 
@@ -257,6 +259,10 @@ button.big { font-size: 4vh; padding: 1.5vh 5vh; border-color: var(--gold); }
   position: fixed; z-index: 11; top: 0.8vh; right: 1vh;
   font-size: 3vh; line-height: 1; padding: 0.6vh; color: var(--gold);
   opacity: 0.3; cursor: help; transition: opacity 0.2s;
+}
+#mute-icon {
+  position: fixed; z-index: 9; top: 1vh; right: 6vh; font-size: 2.2vh; font-weight: 800; padding: 0.6vh 1.6vh;
+  color: var(--bad); border-color: var(--bad);
 }
 #help-icon:hover { opacity: 1; }
 #help-icon:hover ~ #help.hidden { display: block !important; }
