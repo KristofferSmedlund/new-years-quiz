@@ -45,12 +45,12 @@ window.GAME = {
       name: "AI",
       questions: [
         {
-          read: "ChatGPT fyller snart fyra år och används av hundratals miljoner varje vecka. Vilket företag ligger bakom?",
+          read: "ChatGPT fyllde fyra år i november och används av hundratals miljoner varje vecka. Vilket företag ligger bakom?",
           q: "Vilket företag ligger bakom ChatGPT?",
           a: "OpenAI",
         },
         {
-          read: "Meta lanserade i september sin personliga AI-agent som kan sköta mejl, kalender och till och med handla åt dig. Vad heter den?",
+          read: "Söta maskotar verkar vara AI-bolagens nya sätt att komma åt våra personuppgifter. Meta lanserade nyligen sin assistent och gör reklam för den utan hämningar. Vad heter Metas nya AI-agent?",
           q: "Vad heter Metas nya AI-agent?",
           a: "Muse",
         },
@@ -60,13 +60,13 @@ window.GAME = {
           a: "AI-slop",
         },
         {
-          read: "I november gjorde ett AI-företag den största börsnoteringen i historien, över 80 miljarder dollar. Vad heter AI-företaget?",
-          q: "Vad heter AI-företaget som börsnoterades i november?",
+          read: "En trend bland AI-bolagen i år har varit börsnoteringar. I november gjorde ett av de största AI-bolagen en rekordstor börsnotering. Vad heter företaget?",
+          q: "Vilket AI-bolag gjorde en rekordstor börsnotering i november?",
           a: "Anthropic",
         },
         {
-          read: "Inom AI-världen var 2026 året då förkortningen RSI var på allas läppar. Det handlar om AI som förbättrar sig själv i en loop. Vad står RSI för?",
-          q: "Vad står RSI för inom AI?",
+          read: "Trendakronymerna inom AI växlar i hög takt. I år har akronymen RSI dykt upp och använts flitigt av både AI-gurus och domedagsprofeter. Kort och gott handlar det om att AI tränar sig själv utan mänsklig inblandning. Vad står RSI för?",
+          q: "AI som tränar sig själv utan mänsklig inblandning – vad står RSI för?",
           a: "Recursive Self-Improvement",
         },
       ],
@@ -151,12 +151,12 @@ window.GAME = {
           a: "Anne Hathaway",
         },
         {
-          read: "Marvel-fansen fick vänta i flera år, men den 18 december hade Avengers: Doomsday äntligen premiär. Robert Downey Jr. gör comeback, men inte som Iron Man. Vilken skurk spelar han?",
+          read: "Avengers är på tapeten igen, den här gången med en ny superskurk spelad av ingen mindre än Robert Downey Jr., även känd som Iron Man. Vad heter skurken han spelar i Avengers: Doomsday?",
           q: "Vilken skurk spelar Robert Downey Jr. i Avengers: Doomsday?",
-          a: "Doctor Doom",
+          a: "Doctor Doom (Victor von Doom)",
         },
         {
-          read: "Ryan Gosling vaknar ensam på ett rymdskepp, utan minne av hur han hamnade där, och ska rädda jorden. På vägen får han en oväntad vän: en spindelliknande utomjording av sten som pratar med musikaliska toner. Vad heter han?",
+          read: "I Andy Weirs Project Hail Mary blir Ryan Gosling vän med en utomjording när de tvingas samarbeta under extraordinära omständigheter. Vad heter utomjordingen?",
           q: "Vad heter utomjordingen som Ryan Gosling blir vän med i Project Hail Mary?",
           a: "Rocky",
         },
@@ -172,7 +172,7 @@ window.GAME = {
         },
         {
           read: "En av årets vanligaste frågor på Google var ”Vad betyder delulu?”. Ordet är internetslang och en förkortning av ett engelskt ord. Vilket?",
-          q: "”Vad betyder delulu?”",
+          q: "Vilket engelskt ord är ”delulu” en förkortning av?",
           a: "Delusional",
         },
         {
@@ -186,7 +186,7 @@ window.GAME = {
           a: "Ger grisar manikyr (klövvård på grisar)",
         },
         {
-          read: "I april googlade svenskarna flitigt på NASA:s månresa. Fyra astronauter flög runt månen och hem igen, längre bort från jorden än någon människa har varit. Vad heter rymdprogrammet?",
+          read: "I april googlade svenskarna flitigt på NASA:s månresa. Fyra astronauter flög runt månen och hem igen, längre bort från jorden än någon människa tidigare har varit. Vad heter rymdprogrammet?",
           q: "Svenskarna googlade månresan i april – vad heter NASA:s månprogram?",
           a: "Artemis (Artemis 2)",
         },
@@ -195,11 +195,11 @@ window.GAME = {
     {
       name: "Vad heter den jäveln?",
       questions: [
-        { read: "Vad heter den jäveln?", q: "", a: "Andreas Almgren", media: { type: "image", src: "media/javeln-100.webp" } },
-        { read: "Vad heter den jäveln?", q: "", a: "Hampus Nessvold", media: { type: "image", src: "media/javeln-200.webp" } },
-        { read: "Vad heter den jäveln?", q: "", a: "Urban Nyman", media: { type: "image", src: "media/javeln-300.webp" } },
-        { read: "Vad heter den jäveln?", q: "", a: "Petri Kajonius", media: { type: "image", src: "media/javeln-400.webp" } },
-        { read: "Vad heter den jäveln?", q: "", a: "Jimothy", media: { type: "image", src: "media/javeln-500.gif" } },
+        { read: "Först vann han 10 000 meter på EM, sedan VM i halvmaraton i Köpenhamn. Till sist tog han hem segern i New York Marathon. För detta belönades han med Bragdguldet. Vad heter den jäveln?", q: "", a: "Andreas Almgren", media: { type: "image", src: "media/javeln-100.webp" } },
+        { read: "Känd för allt från Kassa komedi till julkalender. Vad heter den jäveln?", q: "", a: "Hampus Nessvold", media: { type: "image", src: "media/javeln-200.webp" } },
+        { read: "Känd från GVFÖ. Vad heter den jäveln?", q: "", a: "Urban Nyman", media: { type: "image", src: "media/javeln-300.webp" } },
+        { read: "Psykologen från Spelet. Vad heter den jäveln?", q: "", a: "Petri Kajonius", media: { type: "image", src: "media/javeln-400.webp" } },
+        { read: "En viral tvättbjörn. Vad heter den jäveln?", q: "", a: "Jimothy", media: { type: "image", src: "media/javeln-500.gif" } },
       ],
     },
   ],

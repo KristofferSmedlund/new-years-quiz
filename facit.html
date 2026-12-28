@@ -2,56 +2,166 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Facit – Nyårs-Jeopardy</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 2rem; color: #111; }
-  h1 { margin-top: 0; }
-  h2 { margin: 1.6rem 0 0.4rem; border-bottom: 2px solid #b8860b; page-break-after: avoid; }
-  table { width: 100%; border-collapse: collapse; page-break-inside: avoid; }
-  td { padding: 0.35rem 0.5rem; vertical-align: top; border-bottom: 1px solid #ddd; }
-  td.v { width: 3.5rem; font-weight: 700; color: #b8860b; }
-  td.q { width: 55%; }
-  td.a { font-weight: 700; }
-  .m { color: #777; font-size: 0.85em; font-weight: 400; }
-  .screen { color: #777; font-size: 0.85em; margin-top: 0.2rem; }
-  @media print { body { margin: 0.5cm; font-size: 11pt; } }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { font-family: system-ui, sans-serif; margin: 0; color: #111; background: #fff; }
+  button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+  /* Board and question: used on the phone during the game */
+  body.app { background: #111; color: #f5f0e1; }
+  #board, #card { max-width: 640px; margin: 0 auto; padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom)); }
+  .cat { font-size: 0.95rem; font-weight: 600; margin: 0.55rem 0 0.25rem; }
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; }
+  .row.challenges { grid-template-columns: repeat(7, 1fr); }
+  .cell { min-height: 46px; border-radius: 8px; background: #2b2410; color: #f2c94c; font-size: 1.1rem; font-weight: 700; }
+  .cell:active { background: #f2c94c; color: #111; }
+  .cell.done { background: #1b1b1b; color: #777; text-decoration: line-through; }
+  .tools { display: flex; justify-content: space-between; margin-top: 0.8rem; }
+  .tools button { background: none; color: #bbb; padding: 0.7rem 0.4rem; font-size: 0.9rem; }
+
+  #card { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  #card .where { color: #f2c94c; font-weight: 700; margin: 0.3rem 0 0.8rem; }
+  #card .read { font-size: 1.35rem; line-height: 1.4; white-space: pre-line; }
+  #card .screen { color: #aaa; font-size: 0.95rem; margin-top: 0.7rem; white-space: pre-line; }
+  #card .answer { margin: 1.1rem 0; padding: 0.8rem 1rem; border-radius: 10px; background: #f2c94c; color: #111; font-size: 1.5rem; font-weight: 700; }
+  #card img, #card video { display: block; align-self: flex-start; max-width: 100%; max-height: 32vh; margin-top: 0.8rem; border-radius: 8px; }
+  #card .actions { position: sticky; bottom: 0; margin-top: auto; padding: 0.6rem 0 max(0.4rem, env(safe-area-inset-bottom)); background: #111; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  #card .actions button { min-height: 56px; border-radius: 10px; background: #333; font-size: 1.1rem; font-weight: 600; }
+  #card .actions .ok { background: #2e7d4f; color: #fff; }
+
+  /* Full list: for reading through and printing */
+  #list { padding: 1.5rem; }
+  #list h1 { margin-top: 0; }
+  #list h2 { margin: 1.6rem 0 0.4rem; border-bottom: 2px solid #b8860b; page-break-after: avoid; }
+  #list table { width: 100%; border-collapse: collapse; page-break-inside: avoid; }
+  #list td { padding: 0.35rem 0.5rem; vertical-align: top; border-bottom: 1px solid #ddd; }
+  #list td.v { width: 3.5rem; font-weight: 700; color: #b8860b; }
+  #list td.q { width: 55%; }
+  #list td.a { font-weight: 700; }
+  #list .read { white-space: pre-line; }
+  #list .screen { color: #777; font-size: 0.85em; margin-top: 0.2rem; white-space: pre-line; }
+  #list img, #list video { display: block; height: 70px; margin-top: 0.3rem; }
+  #list .back { padding: 0.7rem 1rem; border-radius: 8px; background: #eee; margin-bottom: 1rem; }
+  @media print {
+    body, body.app { background: #fff; color: #111; font-size: 11pt; }
+    #board, #card, #list .back { display: none !important; }
+    #list, #list[hidden] { display: block !important; padding: 0; }
+  }
 </style>
 <script src="questions.js"></script>
 </head>
 <body>
-<h1 id="title"></h1>
-<div id="out"></div>
+<main id="board"></main>
+<main id="card" hidden></main>
+<main id="list" hidden></main>
 <script>
   const G = window.GAME;
-  document.getElementById("title").textContent = "Facit – " + G.title;
+  const $ = (id) => document.getElementById(id);
+  const challenges = G.challenges || [];
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const list = (m) => (!m ? [] : Array.isArray(m) ? m : [m]);
-  const mediaNote = (m, label) => {
-    const l = list(m);
-    return l.length ? `<div class="m">${label}: ${l.map((x) => esc(x.src)).join(", ")}</div>` : "";
+
+  const mediaHtml = (m) => (!m ? [] : Array.isArray(m) ? m : [m]).map((x) =>
+    x.type === "video" ? `<video src="${esc(x.src)}" controls playsinline preload="metadata"></video>` : `<img src="${esc(x.src)}" alt="">`).join("");
+
+  // Read-aloud text first and the on-screen text underneath when they differ.
+  // Lyrics (several lines on screen) are the other way round: the lines are the question.
+  const questionHtml = (q) => {
+    const main = q.read || q.q;
+    if (q.read && q.q.includes("\n")) return `<div class="read">${esc(q.q)}</div><div class="screen">${esc(q.read)}</div>`;
+    return `<div class="read">${esc(main)}</div>` +
+      (main !== q.q ? `<div class="screen">På skärmen: ${q.q ? esc(q.q) : "bara bild"}</div>` : "");
   };
-  // Read-aloud text first; the shorter on-screen text underneath when they differ
-  const qCell = (q) =>
-    esc(q.read || q.q) +
-    (q.read && q.read !== q.q ? `<div class="screen">Skärm: ${q.q ? esc(q.q) : "(bara bild)"}</div>` : "") +
-    mediaNote(q.media, "Media");
-  document.getElementById("out").innerHTML = G.categories.map((c) => `
-    <h2>${esc(c.name)}</h2>
-    <table>${c.questions.map((q, i) => `
+
+  // Ids: "2-3" = category 2, row 3. "s-0" = first challenge question.
+  const find = (id) => {
+    const [c, r] = id.split("-");
+    if (c === "s") return challenges[r] && { q: challenges[r], where: `🔒 Spärrfråga ${+r + 1}` };
+    const q = G.categories[c]?.questions[r];
+    return q && { q, where: `${G.categories[c].name} · ${G.values[r]}` };
+  };
+
+  // Used questions are remembered on this device
+  const KEY = "facit-done";
+  let done = new Set();
+  try { done = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch {} };
+
+  const cell = (id, label) => `<button class="cell${done.has(id) ? " done" : ""}" data-open="${id}">${label}</button>`;
+
+  function renderBoard() {
+    $("board").innerHTML = G.categories.map((c, ci) => `
+      <div class="cat">${esc(c.name)}</div>
+      <div class="row">${c.questions.map((_, r) => cell(`${ci}-${r}`, G.values[r])).join("")}</div>`).join("") +
+      (challenges.length ? `
+      <div class="cat">🔒 Spärrfrågor (i tur och ordning)</div>
+      <div class="row challenges">${challenges.map((_, i) => cell(`s-${i}`, i + 1)).join("")}</div>` : "") + `
+      <div class="tools"><button data-open="lista">Hela listan</button><button data-reset>Nollställ</button></div>`;
+  }
+
+  function renderCard(id, { q, where }) {
+    $("card").innerHTML = `
+      <div class="where">${esc(where)}</div>
+      ${questionHtml(q)}
+      <div class="answer">${esc(q.a)}</div>
+      ${mediaHtml(q.media)}${mediaHtml(q.answerMedia)}
+      <div class="actions">
+        <button data-back>‹ Tillbaka</button>
+        <button class="ok" data-toggle="${id}">${done.has(id) ? "Ångra klar" : "Klar ✓"}</button>
+      </div>`;
+  }
+
+  const table = (title, items, label) => `
+    <h2>${esc(title)}</h2>
+    <table>${items.map((q, i) => `
       <tr>
-        <td class="v">${G.values[i]}</td>
-        <td class="q">${qCell(q)}</td>
-        <td class="a">${esc(q.a)}${mediaNote(q.answerMedia, "Svarsmedia")}</td>
+        <td class="v">${label(i)}</td>
+        <td class="q">${questionHtml(q)}${mediaHtml(q.media)}</td>
+        <td class="a">${esc(q.a)}${mediaHtml(q.answerMedia)}</td>
       </tr>`).join("")}
-    </table>`).join("") + ((G.challenges || []).length ? `
-    <h2>🔒 Spärrfrågor (i tur och ordning)</h2>
-    <table>${G.challenges.map((q, i) => `
-      <tr>
-        <td class="v">${i + 1}</td>
-        <td class="q">${qCell(q)}</td>
-        <td class="a">${esc(q.a)}${mediaNote(q.answerMedia, "Svarsmedia")}</td>
-      </tr>`).join("")}
-    </table>` : "");
+    </table>`;
+  $("list").innerHTML = `<button class="back" data-back>‹ Tillbaka</button><h1>Facit – ${esc(G.title)}</h1>` +
+    G.categories.map((c) => table(c.name, c.questions, (i) => G.values[i])).join("") +
+    (challenges.length ? table("🔒 Spärrfrågor (i tur och ordning)", challenges, (i) => i + 1) : "");
+
+  // The view lives in the address, so the phone's own back gesture works too
+  function show() {
+    const id = location.hash.slice(1);
+    const hit = id && id !== "lista" ? find(id) : null;
+    if (hit) renderCard(id, hit); else renderBoard();
+    $("card").hidden = !hit;
+    $("list").hidden = id !== "lista";
+    $("board").hidden = !!hit || id === "lista";
+    document.body.classList.toggle("app", id !== "lista");
+    scrollTo(0, 0);
+  }
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.open) location.hash = b.dataset.open;
+    else if ("back" in b.dataset) history.back();
+    else if (b.dataset.toggle) {
+      const id = b.dataset.toggle;
+      done.has(id) ? done.delete(id) : done.add(id);
+      save();
+      history.back();
+    } else if ("reset" in b.dataset) {
+      if (b.dataset.sure) { done.clear(); save(); renderBoard(); }
+      else { b.dataset.sure = "1"; b.textContent = "Säker? Tryck igen"; }
+    }
+  });
+  addEventListener("hashchange", show);
+
+  // Opened straight on a question: put the board behind it so "Tillbaka" has somewhere to go
+  if (location.hash) {
+    const h = location.hash;
+    history.replaceState(null, "", location.pathname + location.search);
+    history.pushState(null, "", h);
+  }
+  show();
 </script>
 </body>
 </html>

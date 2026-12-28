@@ -5,7 +5,8 @@ Tryck **F** för helskärm på TV:n.
 
 ## Inför festen
 1. Skriv frågorna i `questions.js` (6 kategorier × 5 frågor). Bilder/video läggs i `media/`.
-2. Öppna `facit.html` och skriv ut den, eller ha den på mobilen – där står alla svar.
+2. Öppna `facit.html` på mobilen: tryck på rutan laget valt så visas frågan och svaret.
+   **Klar** gråmarkerar rutan. **Hela listan** visar allt på en sida, och utskrift ger alltid hela listan.
 3. Spelet sparas automatiskt i webbläsaren. Om sidan laddas om fortsätter det där ni var.
    **Shift+R två gånger** = börja om från noll.
 
