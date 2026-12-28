@@ -208,11 +208,18 @@ window.GAME = {
   // Tar listan slut går kontrollen bara vidare efter en streak.
   challenges: [
     { q: "Påskstormen som gav västkusten de hårdaste vindarna sedan 1981 fick sitt namn efter en man som snarkar extremt högt. Vad hette stormen?", a: "Dave" },
+    { q: "Vilket lag tog sitt första SM-guld i fotboll genom att vinna Allsvenskan i sista omgången?", a: "Sirius" },
     { q: "Vilket land slog Lag Hasselborg i curlingfinalen i vinter-OS?", a: "Schweiz (6–5)" },
+    { q: "”Matbrus” är ett av årets nyord. Vad betyder det?", a: "Ständiga tankar på mat (engelskans ”food noise”)" },
     { q: "Vad heter TV4:s dramaserie om Trustorhärvan?", a: "Golden Boys" },
+    { q: "Vem utsåg tidningen Time till Person of the Year 2026?", a: "Dario Amodei" },
+    { q: "Vem blev utrikesminister i den nya regeringen i december?", a: "Ebba Busch" },
     { q: "Vem tog Sveriges första guld i vinter-OS i Milano Cortina?", a: "Frida Karlsson (skiathlon)" },
     { q: "Årets rymduppdrag slog avståndsrekordet för människor i rymden. Vilket uppdrag hade haft rekordet sedan 1970?", a: "Apollo 13" },
     { q: "Hur många medaljer tog Sverige totalt i vinter-OS? (±2)", a: "18 (godkänn 16–20)" },
+    { q: "Vilket parti ingår i den nya regeringen men satt inte i den förra?", a: "Centerpartiet" },
     { q: "Vilket datum var den partiella solförmörkelsen i augusti?", a: "12 augusti" },
+    { q: "Vilket land lämnade oljekartellen Opec i maj?", a: "Förenade Arabemiraten" },
+    { q: "Vilket land bytte till euro vid årsskiftet 2025/2026?", a: "Bulgarien" },
   ],
 };
