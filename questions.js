@@ -79,11 +79,6 @@ window.GAME = {
       name: "Underhållning",
       questions: [
         {
-          read: "Vem vann Melodifestivalen 2026?",
-          q: "Vem vann Melodifestivalen 2026?",
-          a: "Felicia",
-        },
-        {
           read: "En viral trend 2026 är koreografin till en Zara Larsson-låt. Under konserterna bjuds personer upp på scen och gör den ikoniska dansen tillsammans med Zara. Till vilken låt dansar de?",
           q: "Vilken Zara Larsson-låt har den virala dansen som publiken gör med henne på scen?",
           a: "Lush Life",
@@ -94,9 +89,14 @@ window.GAME = {
           a: "Taylor Swift",
         },
         {
+          read: "Vinnarlåten i Melodifestivalen 2026 blev också en av årets mest spelade i Sverige. Vad heter låten?",
+          q: "Vilken låt vann Melodifestivalen 2026?",
+          a: "My System (Felicia)",
+        },
+        {
           read: "FIFA hade för första gången en halvtidsshow i finalen av fotbolls-VM. Vilken sångerska stod bak i jeepen och sjöng?",
           q: "Vilken sångerska stod bak i jeepen på VM-finalens första halvtidsshow?",
-          a: "Shakira",
+          a: "Madonna",
         },
         {
           read: "Den 19 november 2026 kom äntligen dagen vi väntat på i 13 år: GTA VI släpptes. I spelet tar man rollen som ett brokigt par med tveksam moral men hjärtat på rätt ställe. Vad heter paret?",
@@ -146,14 +146,14 @@ window.GAME = {
       name: "På bio",
       questions: [
         {
-          read: "En av årets största biofilmer är Christopher Nolans tolkning av en av världens äldsta berättelser. Vad heter den?",
-          q: "Vad heter Christopher Nolans storfilm baserad på en av världens äldsta berättelser?",
-          a: "The Odyssey",
-        },
-        {
           read: "Toy Story 5 hade premiär 2026. Den här gången är storyn den något tunna ”vad händer när leksakernas roll utmanas av elektronik”. Vad heter cowboyleksaken i Toy Story?",
           q: "Vad heter cowboyleksaken i Toy Story?",
           a: "Woody",
+        },
+        {
+          read: "En av årets största biofilmer är Christopher Nolans tolkning av en av världens äldsta berättelser. Vad heter den?",
+          q: "Vad heter Christopher Nolans storfilm baserad på en av världens äldsta berättelser?",
+          a: "The Odyssey",
         },
         {
           read: "Remake- och uppföljartrenden fortsätter. I år kom uppföljaren till kultklassikern Djävulen bär Prada. Vem spelar Andy Sachs, som i den första filmen kämpade för att få Miranda Priestlys godkännande?",
@@ -191,14 +191,14 @@ window.GAME = {
           a: "Ett ögonproblem (brustet blodkärl i ögat)",
         },
         {
-          read: "En av årets mest oväntade Google-sökningar var ”Vad är klövfru?”. Ordet kommer från en Robinson-deltagare som påstår att hon är Sveriges första och enda klövfru. Vad gör en klövfru?",
-          q: "Vad gör en klövfru?",
-          a: "Ger grisar manikyr (klövvård på grisar)",
-        },
-        {
           read: "I april googlade svenskarna flitigt på NASA:s månresa. Fyra astronauter flög runt månen och hem igen, längre bort från jorden än någon människa tidigare har varit. Vad heter rymdprogrammet?",
           q: "Svenskarna googlade månresan i april – vad heter NASA:s månprogram?",
           a: "Artemis (Artemis 2)",
+        },
+        {
+          read: "En av årets mest oväntade Google-sökningar var ”Vad är klövfru?”. Ordet kommer från en Robinson-deltagare som påstår att hon är Sveriges första och enda klövfru. Vad gör en klövfru?",
+          q: "Vad gör en klövfru?",
+          a: "Ger grisar manikyr (klövvård på grisar)",
         },
       ],
     },
